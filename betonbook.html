@@ -128,7 +128,6 @@
     .justify-between { justify-content: space-between; }
     .justify-around { justify-content: space-around; }
     .justify-center { justify-content: center; }
-    .justify-end { justify-content: flex-end; }
     .grid { display: grid; }
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -156,6 +155,8 @@
     .fixed { position: fixed; }
     .sticky { position: sticky; }
     .top-0 { top: 0; }
+    .top-16 { top: 4rem; }
+    .left-1\/2 { left: 50%; }
     .bottom-0 { bottom: 0; }
     .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
     .z-20 { z-index: 20; }
@@ -170,7 +171,6 @@
     .h-11 { height: 2.75rem; }
     .w-24 { width: 5.5rem; flex-shrink: 0; }
     .h-9 { height: 2.25rem; }
-    .h-16 { height: 4rem; }
     .h-40 { height: 10rem; }
     .h-48 { height: 12rem; }
     .h-1\.5 { height: 0.375rem; }
@@ -179,12 +179,12 @@
     .max-h-\[86vh\] { max-height: 86vh; }
     .text-xs { font-size: 0.75rem; line-height: 1rem; }
     .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .text-base { font-size: 1rem; line-height: 1.5rem; }
     .text-2xl { font-size: 1.5rem; line-height: 2rem; }
     .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
     .text-\[10px\] { font-size: 10px; }
     .text-\[11px\] { font-size: 11px; }
     .p-0\.5 { padding: 0.125rem; }
+    .p-1\.5 { padding: 0.375rem; }
     .p-2 { padding: 0.5rem; }
     .p-2\.5 { padding: 0.625rem; }
     .p-3 { padding: 0.75rem; }
@@ -198,7 +198,6 @@
     .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
     .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
     .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
     .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
     .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
     .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
@@ -271,11 +270,11 @@
     .border-indigo-300 { border-color: #1D3557; }
     .border-emerald-200 { border-color: #0B132B; }
     .border-amber-200 { border-color: #EA580C; }
+    .border-amber-400 { border-color: #FB923C; }
     .border-b { border-bottom: 1.5px solid #0F172A; }
     .border-t { border-top: 1.5px solid #0F172A; }
     .border-t-2 { border-top-width: 2px; border-top-style: solid; }
     .border-t-slate-100 { border-top-color: #CBD5E1; }
-    .border-t-slate-200 { border-top-color: #0F172A; }
     .border-t-slate-800 { border-top-color: #0B132B; }
     .shadow-sm { box-shadow: 0 2px 6px rgba(11, 19, 43, 0.14); }
     .shadow { box-shadow: 0 4px 12px rgba(11, 19, 43, 0.22); }
@@ -323,8 +322,7 @@
       </div>
     </header>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed left-1/2 top-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 text-amber-300 border border-amber-400 text-sm font-bold shadow-2xl text-center" style="transform: translate(-50%, -50%); min-width: 190px;"></div>
+    <!-- Single Top Toast -->
     <div id="toast" class="fixed top-16 left-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-amber-300 border border-amber-400 text-xs font-bold shadow-2xl text-center whitespace-nowrap" style="transform: translateX(-50%); max-width: calc(100vw - 24px);"></div>
 
     <!-- Main Content -->
@@ -456,6 +454,7 @@
         savingsGoals: [],
         savingsTx: [],
         loans: [],
+        kistiAccounts: [],
         bakiShops: []
       };
     }
@@ -470,7 +469,12 @@
           ...def,
           ...parsed,
           settings: { ...def.settings, ...(parsed.settings || {}) },
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          salaries: parsed.salaries && typeof parsed.salaries === 'object' ? parsed.salaries : def.salaries,
+          savingsGoals: Array.isArray(parsed.savingsGoals) ? parsed.savingsGoals : [],
+          savingsTx: Array.isArray(parsed.savingsTx) ? parsed.savingsTx : [],
           loans: Array.isArray(parsed.loans) ? parsed.loans : [],
+          kistiAccounts: Array.isArray(parsed.kistiAccounts) ? parsed.kistiAccounts : [],
           bakiShops: Array.isArray(parsed.bakiShops) ? parsed.bakiShops : []
         };
       } catch (_) {
@@ -503,27 +507,13 @@
     const EN_TO_BN_DIGITS = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
     const BN_TO_EN_DIGITS = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
 
-    function toBnDigits(val) {
-      return String(val ?? '').replace(/[0-9]/g, d => EN_TO_BN_DIGITS[d]);
-    }
-    function normalizeDigitsToEn(val) {
-      return String(val ?? '').replace(/[০-৯]/g, d => BN_TO_EN_DIGITS[d]);
-    }
-    function parseNum(val) {
-      const n = Number(normalizeDigitsToEn(val).replace(/[^0-9.-]/g, ''));
-      return Number.isFinite(n) ? n : 0;
-    }
-    function formatMoney(num) {
-      return `${appData.settings.currency || '৳'}${toBnDigits(Math.round(parseNum(num)).toLocaleString('en-US'))}`;
-    }
-    function formatMonthLabel(mk) {
-      const [y, m] = mk.split('-').map(Number);
-      return `${BN_MONTHS[(m - 1) % 12]} ${toBnDigits(y)}`;
-    }
-    function getDaysInMonth(mk) {
-      const [y, m] = mk.split('-').map(Number);
-      return new Date(y, m, 0).getDate();
-    }
+    function toBnDigits(val) { return String(val ?? '').replace(/[0-9]/g, d => EN_TO_BN_DIGITS[d]); }
+    function normalizeDigitsToEn(val) { return String(val ?? '').replace(/[০-৯]/g, d => BN_TO_EN_DIGITS[d]); }
+    function parseNum(val) { const n = Number(normalizeDigitsToEn(val).replace(/[^0-9.-]/g, '')); return Number.isFinite(n) ? n : 0; }
+    function formatMoney(num) { return `${appData.settings.currency || '৳'}${toBnDigits(Math.round(parseNum(num)).toLocaleString('en-US'))}`; }
+    function formatMonthLabel(mk) { const [y, m] = mk.split('-').map(Number); return `${BN_MONTHS[(m - 1) % 12]} ${toBnDigits(y)}`; }
+    function getDaysInMonth(mk) { const [y, m] = mk.split('-').map(Number); return new Date(y, m, 0).getDate(); }
+
     function getDailyOTSum(sal, mk) {
       const att = (sal && sal.attendance) || {};
       const days = getDaysInMonth(mk);
@@ -534,6 +524,7 @@
       }
       return total;
     }
+
     function changeMonth(delta) {
       const [y, m] = currentMonthKey.split('-').map(Number);
       const d = new Date(y, m - 1 + delta, 1);
@@ -542,6 +533,7 @@
       updateHeader();
       renderCurrentTab();
     }
+
     function ensureMonthSalary(mk) {
       if (!appData.salaries[mk]) {
         const keys = Object.keys(appData.salaries).sort();
@@ -555,6 +547,7 @@
       }
       return appData.salaries[mk];
     }
+
     function computeOTRate() {
       appData.settings.otMode = 'fixed';
       return Math.max(0, parseNum(appData.settings.otFixedRate));
@@ -605,18 +598,12 @@
 
     function renderNavIcons() {
       const map = { navIconDashboard: 'navDashboard', navIconExpenses: 'navExpenses', navIconSalary: 'navSalary', navIconSavings: 'navSavings', navIconSettings: 'navSettings' };
-      Object.entries(map).forEach(([id, key]) => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = SVG_ICONS[key] || '';
-      });
+      Object.entries(map).forEach(([id, key]) => { const el = document.getElementById(id); if (el) el.innerHTML = SVG_ICONS[key] || ''; });
     }
 
     function updateHeader() {
       const logo = document.getElementById('headerLogoIcon');
-      if (logo) {
-        logo.style.background = appData.settings.appIconBg || ICON_BGS[0].value;
-        logo.innerHTML = SVG_ICONS[appData.settings.appIcon || 'wallet'] || SVG_ICONS.wallet;
-      }
+      if (logo) { logo.style.background = appData.settings.appIconBg || ICON_BGS[0].value; logo.innerHTML = SVG_ICONS[appData.settings.appIcon || 'wallet'] || SVG_ICONS.wallet; }
       const nameEl = document.getElementById('headerUserName');
       if (nameEl) nameEl.textContent = appData.settings.userName || 'স্বাগতম';
       const lbl = document.getElementById('currentMonthLabel');
@@ -764,12 +751,32 @@
     }
 
     function switchExpenseSubTab(tab) { expenseSubTab = tab; renderCurrentTab(); }
+
     function getLoanBalance(loan) {
-      const amt = Math.max(0, parseNum(loan.amount));
+      const principal = Math.max(0, parseNum(loan.amount));
+      const rate = Math.max(0, parseNum(loan.interestRate));
+      const months = Math.max(1, Math.round(parseNum(loan.months) || 1));
+      const interestTotal = Math.round((principal * rate * months) / 100);
+      const totalWithInterest = principal + interestTotal;
+      const installment = parseNum(loan.installment) > 0 ? Math.max(0, parseNum(loan.installment)) : Math.ceil(totalWithInterest / months);
       const paidFromTx = Array.isArray(loan.payments) ? loan.payments.reduce((a, p) => a + Math.max(0, parseNum(p.amount)), 0) : 0;
+      const interestPaidFromTx = Array.isArray(loan.payments) ? loan.payments.reduce((a, p) => a + Math.max(0, parseNum(p.interestPaid)), 0) : 0;
       const paid = Math.max(paidFromTx, Math.max(0, parseNum(loan.paid)));
-      return { amount: amt, paid, remaining: Math.max(0, amt - paid) };
+      const interestPaid = Math.max(interestPaidFromTx, Math.max(0, parseNum(loan.interestPaid)));
+      return { principal, rate, months, interestTotal, amount: totalWithInterest, installment, paid, interestPaid, remaining: Math.max(0, totalWithInterest - paid) };
     }
+
+    function getKistiBalance(kisti) {
+      const principal = Math.max(0, parseNum(kisti.amount));
+      const months = Math.max(1, Math.round(parseNum(kisti.months) || 1));
+      const monthlyDue = parseNum(kisti.monthlyDue) > 0 ? Math.max(0, parseNum(kisti.monthlyDue)) : Math.ceil(principal / months);
+      const payments = Array.isArray(kisti.payments) ? kisti.payments : [];
+      const paid = payments.reduce((a, p) => a + Math.max(0, parseNum(p.amount)), 0);
+      const paidMonths = payments.length;
+      const remaining = Math.max(0, principal - paid);
+      return { principal, months, monthlyDue, paid, paidMonths, remaining };
+    }
+
     function getShopSummary(shop) {
       const entries = Array.isArray(shop.entries) ? shop.entries : [];
       const totalBaki = entries.filter(e => e.type === 'baki').reduce((a, e) => a + Math.max(0, parseNum(e.amount)), 0);
@@ -782,13 +789,15 @@
       const catMap = Object.fromEntries(appData.settings.categories.map(c => [c.id, c]));
       const list = [...sum.monthExpenses].sort((a, b) => b.date.localeCompare(a.date));
       const totalLoanRem = appData.loans.reduce((a, l) => a + getLoanBalance(l).remaining, 0);
+      const totalKistiRem = appData.kistiAccounts.reduce((a, k) => a + getKistiBalance(k).remaining, 0);
       const totalShopRem = appData.bakiShops.reduce((a, s) => a + getShopSummary(s).remaining, 0);
 
       const subNav = `
-        <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1.5 rounded-2xl border border-slate-200">
-          <button onclick="switchExpenseSubTab('expenses')" class="py-2 rounded-xl text-xs font-bold ${expenseSubTab === 'expenses' ? 'bg-teal-600 text-white' : 'text-white'}">খরচ</button>
-          <button onclick="switchExpenseSubTab('dhar')" class="py-2 rounded-xl text-xs font-bold ${expenseSubTab === 'dhar' ? 'bg-teal-600 text-white' : 'text-white'}">ধার (${formatMoney(totalLoanRem)})</button>
-          <button onclick="switchExpenseSubTab('baki')" class="py-2 rounded-xl text-xs font-bold ${expenseSubTab === 'baki' ? 'bg-teal-600 text-white' : 'text-white'}">বাকির খাতা (${formatMoney(totalShopRem)})</button>
+        <div class="grid grid-cols-4 gap-1 bg-slate-900 p-1.5 rounded-2xl border border-slate-200">
+          <button onclick="switchExpenseSubTab('expenses')" class="py-2 rounded-xl text-[11px] font-bold ${expenseSubTab === 'expenses' ? 'bg-teal-600 text-white' : 'text-white'}">খরচ</button>
+          <button onclick="switchExpenseSubTab('dhar')" class="py-2 rounded-xl text-[11px] font-bold ${expenseSubTab === 'dhar' ? 'bg-teal-600 text-white' : 'text-white'}">ধার (${formatMoney(totalLoanRem)})</button>
+          <button onclick="switchExpenseSubTab('kisti')" class="py-2 rounded-xl text-[11px] font-bold ${expenseSubTab === 'kisti' ? 'bg-teal-600 text-white' : 'text-white'}">কিস্তি (${formatMoney(totalKistiRem)})</button>
+          <button onclick="switchExpenseSubTab('baki')" class="py-2 rounded-xl text-[11px] font-bold ${expenseSubTab === 'baki' ? 'bg-teal-600 text-white' : 'text-white'}">বাকি (${formatMoney(totalShopRem)})</button>
         </div>
       `;
 
@@ -797,7 +806,16 @@
           <div class="flex items-center justify-between"><div><h2 class="text-base font-bold">ধারের খাতা</h2><p class="text-xs text-slate-500">মোট বাকি: <strong class="text-rose-700">${formatMoney(totalLoanRem)}</strong></p></div><button onclick="openLoanModal()" class="px-3.5 py-2 rounded-2xl bg-teal-600 text-white text-xs font-bold shadow">+ নতুন ধার</button></div>
           <div class="space-y-2.5">${appData.loans.length === 0 ? `<div class="card p-6 text-center text-xs text-slate-500">কোনো ধারের হিসাব নেই</div>` : appData.loans.map(loan => {
             const bal = getLoanBalance(loan);
-            return `<div class="card p-3.5 space-y-2.5"><div class="flex items-start justify-between gap-2"><div onclick="openLoanDetailModal('${loan.id}')" class="cursor-pointer min-w-0 flex-1"><div class="text-sm font-bold truncate">${escapeHtml(loan.person)}</div><div class="text-[11px] text-slate-500">${toBnDigits(loan.date || '')} · ${escapeHtml(loan.note || 'ধার')}</div></div><button onclick="deleteLoan('${loan.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold">×</button></div><div class="grid grid-cols-3 gap-1.5 text-center text-[11px]"><div class="rounded-xl bg-slate-100 p-2"><div>মোট ধার</div><strong>${formatMoney(bal.amount)}</strong></div><div class="rounded-xl bg-emerald-50 p-2 text-emerald-700"><div>পরিশোধ</div><strong>${formatMoney(bal.paid)}</strong></div><div class="rounded-xl bg-rose-50 p-2 text-rose-700"><div>বাকি আছে</div><strong>${formatMoney(bal.remaining)}</strong></div></div><div class="flex items-center gap-2">${bal.remaining > 0 ? `<button onclick="openLoanPayModal('${loan.id}')" class="flex-1 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">অল্প/পুরো টাকা দিন</button>` : `<span class="flex-1 text-center py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold">পরিশোধ সম্পন্ন</span>`}<button onclick="openLoanDetailModal('${loan.id}')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-900 text-xs font-bold">হিস্ট্রি</button></div></div>`;
+            return `<div class="card p-3.5 space-y-2.5"><div class="flex items-start justify-between gap-2"><div onclick="openLoanDetailModal('${loan.id}')" class="cursor-pointer min-w-0 flex-1"><div class="text-sm font-bold truncate">${escapeHtml(loan.person)}</div><div class="text-[11px] text-slate-500">${toBnDigits(loan.date || '')} · সুদ: ${toBnDigits(bal.rate)}%/মাস · কিস্তি: ${formatMoney(bal.installment)} · সুদ দিলাম: ${formatMoney(bal.interestPaid)}</div></div><button onclick="deleteLoan('${loan.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold">×</button></div><div class="grid grid-cols-3 gap-1.5 text-center text-[11px]"><div class="rounded-xl bg-slate-100 p-2"><div>মোট (সুদসহ)</div><strong>${formatMoney(bal.amount)}</strong></div><div class="rounded-xl bg-emerald-50 p-2 text-emerald-700"><div>পরিশোধ</div><strong>${formatMoney(bal.paid)}</strong></div><div class="rounded-xl bg-rose-50 p-2 text-rose-700"><div>বাকি আছে</div><strong>${formatMoney(bal.remaining)}</strong></div></div><div class="flex items-center gap-2">${bal.remaining > 0 ? `<button onclick="openLoanPayModal('${loan.id}')" class="flex-1 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">কিস্তি / সুদ দিন</button>` : `<span class="flex-1 text-center py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold">পরিশোধ সম্পন্ন</span>`}<button onclick="openLoanDetailModal('${loan.id}')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-900 text-xs font-bold">হিস্ট্রি</button></div></div>`;
+          }).join('')}</div>`;
+      }
+
+      if (expenseSubTab === 'kisti') {
+        return `${subNav}
+          <div class="flex items-center justify-between"><div><h2 class="text-base font-bold">কিস্তির খাতা</h2><p class="text-xs text-slate-500">মোট কিস্তি বাকি: <strong class="text-rose-700">${formatMoney(totalKistiRem)}</strong></p></div><button onclick="openKistiModal()" class="px-3.5 py-2 rounded-2xl bg-teal-600 text-white text-xs font-bold shadow">+ নতুন কিস্তি</button></div>
+          <div class="space-y-2.5">${appData.kistiAccounts.length === 0 ? `<div class="card p-6 text-center text-xs text-slate-500">কোনো কিস্তির হিসাব নেই</div>` : appData.kistiAccounts.map(k => {
+            const bal = getKistiBalance(k);
+            return `<div class="card p-3.5 space-y-2.5"><div class="flex items-start justify-between gap-2"><div onclick="openKistiDetailModal('${k.id}')" class="cursor-pointer min-w-0 flex-1"><div class="text-sm font-bold truncate">${escapeHtml(k.itemName)}</div><div class="text-[11px] text-slate-500">${escapeHtml(k.provider || 'কিস্তি')} · মাসিক: <strong>${formatMoney(bal.monthlyDue)}</strong> · ${toBnDigits(bal.paidMonths)}/${toBnDigits(bal.months)} মাস</div></div><button onclick="deleteKisti('${k.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold">×</button></div><div class="grid grid-cols-3 gap-1.5 text-center text-[11px]"><div class="rounded-xl bg-slate-100 p-2"><div>মোট কিস্তি</div><strong>${formatMoney(bal.principal)}</strong></div><div class="rounded-xl bg-emerald-50 p-2 text-emerald-700"><div>দেওয়া হয়েছে</div><strong>${formatMoney(bal.paid)}</strong></div><div class="rounded-xl bg-rose-50 p-2 text-rose-700"><div>বাকি আছে</div><strong>${formatMoney(bal.remaining)}</strong></div></div><div class="flex items-center gap-2">${bal.remaining > 0 ? `<button onclick="openKistiPayModal('${k.id}')" class="flex-1 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">মাসিক কিস্তি দিন</button>` : `<span class="flex-1 text-center py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold">কিস্তি সম্পন্ন</span>`}<button onclick="openKistiDetailModal('${k.id}')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-900 text-xs font-bold">হিস্ট্রি</button></div></div>`;
           }).join('')}</div>`;
       }
 
@@ -1011,48 +1029,92 @@
 
     function openLoanModal() {
       const today = `${currentMonthKey}-${String(new Date().getDate()).padStart(2, '0')}`;
-      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">নতুন ধার যুক্ত করুন</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="space-y-2.5"><input id="loanPerson" placeholder="কার কাছ থেকে ধার আনলেন (নাম)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="text" inputmode="decimal" id="loanAmt" placeholder="ধারের টাকা" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="date" id="loanDate" value="${today}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="loanNote" placeholder="নোট / কারণ" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveLoanModal()" class="w-full py-2.5 rounded-2xl bg-teal-600 text-white text-sm font-bold">সেভ করুন</button></div>`);
+      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">নতুন ধার যুক্ত করুন</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="space-y-2.5"><input id="loanPerson" placeholder="কার কাছ থেকে ধার আনলেন (নাম)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="text" inputmode="decimal" id="loanAmt" placeholder="ধারের মূল টাকা" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><div class="grid grid-cols-3 gap-2"><input type="text" inputmode="decimal" id="loanRate" placeholder="মাসিক সুদ %" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="text" inputmode="decimal" id="loanMonths" value="১" placeholder="মাস সংখ্যা" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="text" inputmode="decimal" id="loanInstallment" placeholder="কিস্তি (ঐচ্ছিক)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></div><input type="date" id="loanDate" value="${today}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="loanNote" placeholder="নোট / কারণ" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveLoanModal()" class="w-full py-2.5 rounded-2xl bg-teal-600 text-white text-sm font-bold">সেভ করুন</button></div>`);
     }
     function saveLoanModal() {
       const person = document.getElementById('loanPerson').value.trim();
       const amount = parseNum(document.getElementById('loanAmt').value);
+      const interestRate = Math.max(0, parseNum(document.getElementById('loanRate').value));
+      const months = Math.max(1, Math.round(parseNum(document.getElementById('loanMonths').value) || 1));
+      const installment = Math.max(0, parseNum(document.getElementById('loanInstallment').value));
       const date = document.getElementById('loanDate').value || `${currentMonthKey}-01`;
       const note = document.getElementById('loanNote').value.trim();
       if (!person || amount <= 0) return showToast('নাম ও ধারের টাকা দিন');
-      appData.loans.unshift({ id: 'ln_' + Date.now(), person, amount, paid: 0, date, note, payments: [] });
+      appData.loans.unshift({ id: 'ln_' + Date.now(), person, amount, interestRate, months, installment, paid: 0, interestPaid: 0, date, note, payments: [] });
       saveData('Save success'); closeModal(); renderCurrentTab();
     }
     function openLoanPayModal(loanId) {
       const loan = appData.loans.find(l => l.id === loanId); if (!loan) return;
       const bal = getLoanBalance(loan);
       const today = `${currentMonthKey}-${String(new Date().getDate()).padStart(2, '0')}`;
-      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">${escapeHtml(loan.person)} — ধার পরিশোধ</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="text-xs text-slate-600 mb-2">বাকি আছে: <strong class="text-rose-700">${formatMoney(bal.remaining)}</strong></div><div class="space-y-2.5"><input type="text" inputmode="decimal" id="loanPayAmt" placeholder="কত টাকা দিচ্ছেন" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="date" id="loanPayDate" value="${today}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="loanPayNote" placeholder="নোট" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveLoanPayment('${loanId}')" class="w-full py-2.5 rounded-2xl bg-indigo-600 text-white text-sm font-bold">পরিশোধ সেভ ও মাইনাস করুন</button></div>`);
+      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">${escapeHtml(loan.person)} — কিস্তি ও সুদ পরিশোধ</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="text-xs text-slate-600 mb-2">কিস্তি: <strong>${formatMoney(bal.installment)}</strong> · বাকি আছে: <strong class="text-rose-700">${formatMoney(bal.remaining)}</strong></div><div class="space-y-2.5"><input type="text" inputmode="decimal" id="loanPayAmt" value="${bal.installment > 0 ? toBnDigits(Math.min(bal.installment, bal.remaining)) : ''}" placeholder="ধার/কিস্তির টাকা দিলাম" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="text" inputmode="decimal" id="loanInterestPayAmt" placeholder="এই মাসে কত টাকা সুদ দিলাম (ঐচ্ছিক)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="date" id="loanPayDate" value="${today}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="loanPayNote" placeholder="নোট (যেমন: ডিসেম্বর কিস্তি + সুদ)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveLoanPayment('${loanId}')" class="w-full py-2.5 rounded-2xl bg-indigo-600 text-white text-sm font-bold">পরিশোধ সেভ ও মাইনাস করুন</button></div>`);
     }
     function saveLoanPayment(loanId) {
       const loan = appData.loans.find(l => l.id === loanId); if (!loan) return;
-      const amount = parseNum(document.getElementById('loanPayAmt').value);
+      const amount = Math.max(0, parseNum(document.getElementById('loanPayAmt').value));
+      const interestPaid = Math.max(0, parseNum(document.getElementById('loanInterestPayAmt').value));
       const date = document.getElementById('loanPayDate').value || `${currentMonthKey}-01`;
       const note = document.getElementById('loanPayNote').value.trim();
-      if (amount <= 0) return showToast('সঠিক টাকা লিখুন');
+      if (amount <= 0 && interestPaid <= 0) return showToast('ধার বা সুদের টাকা লিখুন');
       if (!Array.isArray(loan.payments)) loan.payments = [];
-      loan.payments.push({ id: 'lp_' + Date.now(), date, amount, note });
+      loan.payments.unshift({ id: 'lp_' + Date.now(), date, amount, interestPaid, note });
       loan.paid = loan.payments.reduce((a, p) => a + parseNum(p.amount), 0);
+      loan.interestPaid = loan.payments.reduce((a, p) => a + parseNum(p.interestPaid), 0);
       saveData('Save success'); closeModal(); renderCurrentTab();
     }
     function openLoanDetailModal(loanId) {
       const loan = appData.loans.find(l => l.id === loanId); if (!loan) return;
       const bal = getLoanBalance(loan);
       const pays = Array.isArray(loan.payments) ? loan.payments : [];
-      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">${escapeHtml(loan.person)} — বিস্তারিত</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="grid grid-cols-3 gap-1.5 text-center text-[11px] mb-3"><div class="rounded-xl bg-slate-100 p-2"><div>ধার</div><strong>${formatMoney(bal.amount)}</strong></div><div class="rounded-xl bg-emerald-50 p-2 text-emerald-700"><div>দিলাম</div><strong>${formatMoney(bal.paid)}</strong></div><div class="rounded-xl bg-rose-50 p-2 text-rose-700"><div>বাকি</div><strong>${formatMoney(bal.remaining)}</strong></div></div><div class="space-y-1.5 text-xs">${pays.length === 0 ? `<div class="text-slate-500 py-2">এখনো কোনো টাকা দেওয়া হয়নি</div>` : pays.map(p => `<div class="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200"><div><div class="font-bold">${toBnDigits(p.date || '')}</div><div class="text-[11px] text-slate-500">${escapeHtml(p.note || 'কিস্তি')}</div></div><strong class="text-emerald-700">-${formatMoney(p.amount)}</strong></div>`).join('')}</div>`);
+      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">${escapeHtml(loan.person)} — বিস্তারিত</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="grid grid-cols-2 gap-1.5 text-center text-[11px] mb-2"><div class="rounded-xl bg-slate-100 p-2"><div>মূল ধার</div><strong>${formatMoney(bal.principal)}</strong></div><div class="rounded-xl bg-amber-50 p-2 text-amber-900"><div>মোট সুদ দিলাম</div><strong>${formatMoney(bal.interestPaid)}</strong></div></div><div class="grid grid-cols-3 gap-1.5 text-center text-[11px] mb-3"><div class="rounded-xl bg-slate-100 p-2"><div>মোট (সুদসহ)</div><strong>${formatMoney(bal.amount)}</strong></div><div class="rounded-xl bg-emerald-50 p-2 text-emerald-700"><div>দিলাম</div><strong>${formatMoney(bal.paid)}</strong></div><div class="rounded-xl bg-rose-50 p-2 text-rose-700"><div>বাকি</div><strong>${formatMoney(bal.remaining)}</strong></div></div><div class="space-y-1.5 text-xs">${pays.length === 0 ? `<div class="text-slate-500 py-2">এখনো কোনো টাকা দেওয়া হয়নি</div>` : pays.map(p => `<div class="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200"><div><div class="font-bold">${toBnDigits(p.date || '')}</div><div class="text-[11px] text-slate-500">${escapeHtml(p.note || 'কিস্তি')}${parseNum(p.interestPaid) > 0 ? ` · সুদ দিলাম: ${formatMoney(p.interestPaid)}` : ''}</div></div><strong class="text-emerald-700">-${formatMoney(p.amount)}</strong></div>`).join('')}</div>`);
     }
     function deleteLoan(loanId) { appData.loans = appData.loans.filter(l => l.id !== loanId); saveData('Save success'); renderCurrentTab(); }
 
+    function openKistiModal() {
+      const today = `${currentMonthKey}-${String(new Date().getDate()).padStart(2, '0')}`;
+      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">নতুন কিস্তি যুক্ত করুন</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="space-y-2.5"><input id="kistiItem" placeholder="টাকা বা কী জিনিস কিস্তিতে নিলেন" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="kistiProvider" placeholder="কোম্পানি / দোকান / ব্যক্তির নাম" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><div class="grid grid-cols-3 gap-2"><input type="text" inputmode="decimal" id="kistiAmt" placeholder="মোট টাকা" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="text" inputmode="decimal" id="kistiMonths" value="৬" placeholder="মাস সংখ্যা" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="text" inputmode="decimal" id="kistiMonthlyDue" placeholder="মাসিক কিস্তি" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /></div><input type="date" id="kistiDate" value="${today}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveKistiModal()" class="w-full py-2.5 rounded-2xl bg-teal-600 text-white text-sm font-bold">কিস্তি সেভ করুন</button></div>`);
+    }
+    function saveKistiModal() {
+      const itemName = document.getElementById('kistiItem').value.trim();
+      const provider = document.getElementById('kistiProvider').value.trim();
+      const amount = parseNum(document.getElementById('kistiAmt').value);
+      const months = Math.max(1, Math.round(parseNum(document.getElementById('kistiMonths').value) || 1));
+      const monthlyDue = Math.max(0, parseNum(document.getElementById('kistiMonthlyDue').value));
+      const date = document.getElementById('kistiDate').value || `${currentMonthKey}-01`;
+      if (!itemName || amount <= 0) return showToast('বিবরণ ও মোট টাকা দিন');
+      appData.kistiAccounts.unshift({ id: 'ks_' + Date.now(), itemName, provider, amount, months, monthlyDue, date, payments: [] });
+      saveData('Save success'); closeModal(); renderCurrentTab();
+    }
+    function openKistiPayModal(kistiId) {
+      const k = appData.kistiAccounts.find(x => x.id === kistiId); if (!k) return;
+      const bal = getKistiBalance(k);
+      const today = `${currentMonthKey}-${String(new Date().getDate()).padStart(2, '0')}`;
+      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">${escapeHtml(k.itemName)} — মাসিক কিস্তি দিন</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="text-xs text-slate-600 mb-2">মাসিক কিস্তি: <strong>${formatMoney(bal.monthlyDue)}</strong> · বাকি আছে: <strong class="text-rose-700">${formatMoney(bal.remaining)}</strong></div><div class="space-y-2.5"><input type="text" inputmode="decimal" id="kistiPayAmt" value="${bal.monthlyDue > 0 ? toBnDigits(Math.min(bal.monthlyDue, bal.remaining)) : ''}" placeholder="কত টাকা দিলেন" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="date" id="kistiPayDate" value="${today}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="kistiPayNote" placeholder="মাসের নাম / নোট" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveKistiPayment('${kistiId}')" class="w-full py-2.5 rounded-2xl bg-indigo-600 text-white text-sm font-bold">কিস্তি সেভ ও মাইনাস করুন</button></div>`);
+    }
+    function saveKistiPayment(kistiId) {
+      const k = appData.kistiAccounts.find(x => x.id === kistiId); if (!k) return;
+      const amount = Math.max(0, parseNum(document.getElementById('kistiPayAmt').value));
+      const date = document.getElementById('kistiPayDate').value || `${currentMonthKey}-01`;
+      const note = document.getElementById('kistiPayNote').value.trim();
+      if (amount <= 0) return showToast('সঠিক কিস্তির টাকা লিখুন');
+      if (!Array.isArray(k.payments)) k.payments = [];
+      k.payments.unshift({ id: 'kp_' + Date.now(), date, amount, note });
+      saveData('Save success'); closeModal(); renderCurrentTab();
+    }
+    function openKistiDetailModal(kistiId) {
+      const k = appData.kistiAccounts.find(x => x.id === kistiId); if (!k) return;
+      const bal = getKistiBalance(k);
+      const pays = Array.isArray(k.payments) ? k.payments : [];
+      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">${escapeHtml(k.itemName)} — কিস্তি হিস্ট্রি</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="grid grid-cols-3 gap-1.5 text-center text-[11px] mb-2"><div class="rounded-xl bg-slate-100 p-2"><div>মোট</div><strong>${formatMoney(bal.principal)}</strong></div><div class="rounded-xl bg-emerald-50 p-2 text-emerald-700"><div>দিলাম</div><strong>${formatMoney(bal.paid)}</strong></div><div class="rounded-xl bg-rose-50 p-2 text-rose-700"><div>বাকি</div><strong>${formatMoney(bal.remaining)}</strong></div></div><div class="text-xs text-slate-600 mb-2">মাসিক কিস্তি: <strong>${formatMoney(bal.monthlyDue)}</strong> · দেওয়া কিস্তি: <strong>${toBnDigits(bal.paidMonths)}/${toBnDigits(bal.months)}</strong></div><div class="space-y-1.5 text-xs">${pays.length === 0 ? `<div class="text-slate-500 py-2">এখনো কোনো কিস্তি দেওয়া হয়নি</div>` : pays.map(p => `<div class="flex items-center justify-between p-2 rounded-xl bg-white border border-slate-200"><div><div class="font-bold">${toBnDigits(p.date || '')}</div><div class="text-[11px] text-slate-500">${escapeHtml(p.note || 'মাসিক কিস্তি')}</div></div><strong class="text-emerald-700">-${formatMoney(p.amount)}</strong></div>`).join('')}</div>`);
+    }
+    function deleteKisti(kistiId) { appData.kistiAccounts = appData.kistiAccounts.filter(k => k.id !== kistiId); saveData('Save success'); renderCurrentTab(); }
+
     function openShopModal() {
-      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">নতুন বাকির দোকান যোগ</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="space-y-2.5"><input id="shopNameInput" placeholder="দোকানের নাম" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="shopPhoneInput" placeholder="মোবাইল নম্বর (ঐচ্ছিক)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveShopModal()" class="w-full py-2.5 rounded-2xl bg-teal-600 text-white text-sm font-bold">দোকান সেভ করুন</button></div>`);
+      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">নতুন বাকির দোকান</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="space-y-2.5"><input id="shopName" placeholder="দোকানের নাম (যেমন: চা দোকান, মুদি)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="shopPhone" placeholder="মোবাইল নম্বর (ঐচ্ছিক)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveShopModal()" class="w-full py-2.5 rounded-2xl bg-teal-600 text-white text-sm font-bold">দোকান যোগ করুন</button></div>`);
     }
     function saveShopModal() {
-      const shopName = document.getElementById('shopNameInput').value.trim();
-      const phone = document.getElementById('shopPhoneInput').value.trim();
+      const shopName = document.getElementById('shopName').value.trim();
+      const phone = document.getElementById('shopPhone').value.trim();
       if (!shopName) return showToast('দোকানের নাম দিন');
       appData.bakiShops.unshift({ id: 'sh_' + Date.now(), shopName, phone, entries: [] });
       saveData('Save success'); closeModal(); renderCurrentTab();
@@ -1060,13 +1122,13 @@
     function openShopEntryModal(shopId, type) {
       const shop = appData.bakiShops.find(s => s.id === shopId); if (!shop) return;
       const today = `${currentMonthKey}-${String(new Date().getDate()).padStart(2, '0')}`;
-      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">${escapeHtml(shop.shopName)} — ${type === 'baki' ? 'নতুন বাকি এন্ট্রি' : 'টাকা দিলাম'}</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="space-y-2.5"><input type="text" inputmode="decimal" id="shopAmtInput" placeholder="টাকার পরিমাণ" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="shopItemInput" placeholder="${type === 'baki' ? 'কী কী বাকি নিলেন' : 'পেমেন্টের মাধ্যম'}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="date" id="shopDateInput" value="${today}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveShopEntry('${shopId}','${type}')" class="w-full py-2.5 rounded-2xl ${type === 'baki' ? 'bg-teal-600' : 'bg-indigo-600'} text-white text-sm font-bold">সেভ করুন</button></div>`);
+      openModal(`<div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold">${escapeHtml(shop.shopName)} — ${type === 'baki' ? 'নতুন বাকি এন্ট্রি' : 'টাকা দিলাম'}</h3><button onclick="closeModal()" class="text-slate-400 font-bold">✕</button></div><div class="space-y-2.5"><input type="text" inputmode="decimal" id="shopEntryAmt" placeholder="টাকার পরিমাণ" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input id="shopEntryItem" placeholder="${type === 'baki' ? 'কী বাকি আনলেন (যেমন: চা, নাস্তা, চাল)' : 'পেমেন্ট নোট'}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><input type="date" id="shopEntryDate" value="${today}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" /><button onclick="saveShopEntry('${shopId}','${type}')" class="w-full py-2.5 rounded-2xl ${type === 'baki' ? 'bg-teal-600' : 'bg-indigo-600'} text-white text-sm font-bold">সেভ করুন</button></div>`);
     }
     function saveShopEntry(shopId, type) {
       const shop = appData.bakiShops.find(s => s.id === shopId); if (!shop) return;
-      const amount = parseNum(document.getElementById('shopAmtInput').value);
-      const item = document.getElementById('shopItemInput').value.trim();
-      const date = document.getElementById('shopDateInput').value || `${currentMonthKey}-01`;
+      const amount = Math.max(0, parseNum(document.getElementById('shopEntryAmt').value));
+      const item = document.getElementById('shopEntryItem').value.trim();
+      const date = document.getElementById('shopEntryDate').value || `${currentMonthKey}-01`;
       if (amount <= 0) return showToast('সঠিক টাকা লিখুন');
       if (!Array.isArray(shop.entries)) shop.entries = [];
       shop.entries.unshift({ id: 'se_' + Date.now(), type, amount, item, date });
@@ -1140,49 +1202,22 @@
       const lines = ['Date,Category,Note,Amount'];
       sum.monthExpenses.forEach(e => lines.push(`${e.date},"${(catMap[e.categoryId] || 'অন্যান্য').replace(/"/g, '""')}","${(e.note || '').replace(/"/g, '""')}",${e.amount}`));
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `expenses-${currentMonthKey}.csv`; a.click(); URL.revokeObjectURL(url); showToast('Save success');
-    }
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `hisabroksha-backup-${currentMonthKey}.json`; a.click(); URL.revokeObjectURL(url); showToast('Save success');
-    }
-    function importJSON(ev) {
-      const file = ev.target.files?.[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { try { appData = { ...defaultData(), ...JSON.parse(reader.result) }; saveData('Save success'); updateHeader(); renderCurrentTab(); } catch (_) { showToast('ভুল JSON ফাইল'); } };
-      reader.readAsText(file);
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `expenses-${currentMonthKey}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url); showToast('Save success');
     }
     function exportJSON() {
       try {
-        const jsonStr = JSON.stringify(appData, null, 2);
-        const filename = `betonbook-backup-${currentMonthKey}.json`;
-        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = filename;
+        a.download = `betonbook-backup-${currentMonthKey}.json`;
         a.rel = 'noopener';
         document.body.appendChild(a);
         a.click();
-        setTimeout(() => {
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-        }, 400);
+        setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 400);
         showToast('Save success');
       } catch (_) {
-        try {
-          const jsonStr = JSON.stringify(appData, null, 2);
-          const dataUrl = 'data:application/json;charset=utf-8,' + encodeURIComponent(jsonStr);
-          const a = document.createElement('a');
-          a.href = dataUrl;
-          a.download = `betonbook-backup-${currentMonthKey}.json`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          showToast('Save success');
-        } catch (err) {
-          showToast('ব্যাকআপ ডাউনলোড করা যায়নি');
-        }
+        showToast('ব্যাকআপ ডাউনলোড করা যায়নি');
       }
     }
     function importJSON(ev) {
@@ -1204,23 +1239,16 @@
             savingsGoals: Array.isArray(parsed.savingsGoals) ? parsed.savingsGoals : [],
             savingsTx: Array.isArray(parsed.savingsTx) ? parsed.savingsTx : [],
             loans: Array.isArray(parsed.loans) ? parsed.loans : [],
+            kistiAccounts: Array.isArray(parsed.kistiAccounts) ? parsed.kistiAccounts : [],
             bakiShops: Array.isArray(parsed.bakiShops) ? parsed.bakiShops : []
           };
-          if (!appData.salaries[currentMonthKey]) {
-            currentMonthKey = Object.keys(appData.salaries).sort().pop() || getCurrentMonthKey();
-          }
-          saveData('Save success');
-          updateHeader();
-          renderCurrentTab();
+          if (!appData.salaries[currentMonthKey]) currentMonthKey = Object.keys(appData.salaries).sort().pop() || getCurrentMonthKey();
+          saveData('Save success'); updateHeader(); renderCurrentTab();
         } catch (_) {
           showToast('ভুল JSON ফাইল');
         } finally {
           if (input) input.value = '';
         }
-      };
-      reader.onerror = () => {
-        showToast('ফাইল পড়া যায়নি');
-        if (input) input.value = '';
       };
       reader.readAsText(file);
     }

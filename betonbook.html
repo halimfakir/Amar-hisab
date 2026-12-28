@@ -8,13 +8,13 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
     html, body {
-      font-family: 'Noto Serif Bengali', 'Tiro Bangla', Georgia, serif;
-      background: linear-gradient(135deg, #FDE68A 0%, #E0E7FF 45%, #CCFBF1 100%);
-      color: #0F172A;
+      font-family: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background: linear-gradient(135deg, #F59E0B 0%, #4F46E5 48%, #0D9488 100%);
+      color: #020617;
       margin: 0;
       overflow-x: hidden;
       width: 100%;
@@ -23,21 +23,23 @@
       max-width: 460px;
       min-height: 100vh;
       margin: 0 auto;
-      background: linear-gradient(180deg, #FFFDF7 0%, #F4F7FF 52%, #ECFDF5 100%);
-      padding-bottom: 96px;
-      box-shadow: 0 22px 64px -16px rgba(30, 27, 75, 0.22);
+      background: linear-gradient(180deg, #FEF3C7 0%, #E0E7FF 52%, #CCFBF1 100%);
+      color: #020617;
+      padding-bottom: 98px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.35);
       overflow-x: hidden;
       width: 100%;
     }
     .card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFF 100%);
-      border: 1px solid #DBEAFE;
-      border-radius: 22px;
-      box-shadow: 0 8px 22px -10px rgba(79, 70, 229, 0.14);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      border: 1.5px solid #94A3B8;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+      color: #020617;
     }
     .hero-gradient {
-      background: linear-gradient(135deg, #0F766E 0%, #2563EB 52%, #7C3AED 100%);
-      box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.42);
+      background: linear-gradient(135deg, #0F766E 0%, #1D4ED8 52%, #5B21B6 100%);
+      box-shadow: 0 12px 26px rgba(29, 78, 216, 0.38);
     }
     .bottom-nav {
       position: fixed !important;
@@ -47,14 +49,13 @@
       width: 100% !important;
       max-width: 460px !important;
       z-index: 9999 !important;
-      background: linear-gradient(90deg, #FFFBEB 0%, #FFFFFF 50%, #F0FDFA 100%);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid #CBD5E1;
+      background: linear-gradient(90deg, #FEF3C7 0%, #FFFFFF 50%, #CCFBF1 100%);
+      border-top: 1.5px solid #64748B;
       display: flex !important;
       align-items: center !important;
       justify-content: space-around !important;
       padding: 8px 6px !important;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.18);
     }
     .nav-btn {
       display: flex;
@@ -63,9 +64,10 @@
       gap: 2px;
       width: 20%;
       min-width: 0;
-      color: #64748B;
+      color: #1E293B;
       background: transparent;
       border: none;
+      cursor: pointer;
     }
     .nav-btn .nav-pill {
       width: 40px;
@@ -75,17 +77,17 @@
       align-items: center;
       justify-content: center;
     }
-    .nav-btn.active { color: #4338CA; }
+    .nav-btn.active { color: #1E1B4B; font-weight: 700; }
     .nav-btn.active .nav-pill {
-      background: linear-gradient(135deg, #FEF3C7 0%, #CCFBF1 100%);
+      background: linear-gradient(135deg, #FDE68A 0%, #99F6E4 100%);
       color: #0F766E;
-      box-shadow: 0 6px 14px -4px rgba(13, 148, 136, 0.38);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.32);
     }
     .chart-shell {
       position: relative;
-      background: linear-gradient(180deg, #EEF2FF 0%, #FFFBEB 55%, #ECFDF5 100%);
-      border: 1px solid #C7D2FE;
-      border-radius: 18px;
+      background: linear-gradient(180deg, #E0E7FF 0%, #FEF3C7 55%, #CCFBF1 100%);
+      border: 1.5px solid #818CF8;
+      border-radius: 16px;
       padding: 10px;
     }
     .donut-center {
@@ -98,12 +100,19 @@
       pointer-events: none;
     }
     input, select, textarea {
-      font-family: 'Noto Serif Bengali', 'Tiro Bangla', Georgia, serif;
+      font-family: 'Baloo Da 2', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
       min-width: 0;
       max-width: 100%;
+      background-color: #FFFFFF;
+      color: #020617;
+      border: 1.5px solid #64748B;
+      font-weight: 600;
     }
-    /* অফলাইনে Tailwind CDN লোড না হলেও মূল লেআউট ও অ্যালাইনমেন্ট ঠিক রাখার ফলব্যাক */
-    .flex { display: flex; }
+    input::placeholder, textarea::placeholder { color: #475569; font-weight: 500; }
+    button { border: none; background: transparent; cursor: pointer; font-family: inherit; color: inherit; }
+
+    /* Offline Tailwind Fallback Classes (Deepened Original Palette) */
+    .inline-flex { display: inline-flex; }
     .flex-col { flex-direction: column; }
     .flex-wrap { flex-wrap: wrap; }
     .flex-1 { flex: 1 1 0%; }
@@ -116,7 +125,6 @@
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .grid-cols-\[148px_1fr\] { grid-template-columns: 148px minmax(0, 1fr); }
     .gap-1 { gap: 0.25rem; }
     .gap-1\.5 { gap: 0.375rem; }
     .gap-2 { gap: 0.5rem; }
@@ -129,16 +137,80 @@
     .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
     .w-full { width: 100%; }
     .min-w-0 { min-width: 0; }
-    .min-w-\[82px\] { min-width: 82px; }
     .shrink-0 { flex-shrink: 0; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .hidden { display: none; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .hidden { display: none !important; }
+    .cursor-pointer { cursor: pointer; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .bottom-0 { bottom: 0; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .w-3 { width: 0.75rem; }
+    .h-9 { height: 2.25rem; }
+    .w-8 { width: 2rem; }
+    .h-8 { height: 2rem; }
+    .w-10 { width: 2.5rem; }
+    .w-11 { width: 2.75rem; }
+    .w-24 { width: 5.5rem; flex-shrink: 0; }
+    .w-28 { width: 6.25rem; flex-shrink: 0; }
+    .h-11 { height: 2.75rem; }
+    .h-40 { height: 10rem; }
+    .h-48 { height: 12rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .max-h-\[420px\] { max-height: 420px; }
+    .max-h-\[86vh\] { max-height: 86vh; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .p-0\.5 { padding: 0.125rem; }
+    .p-1 { padding: 0.25rem; }
     .p-2 { padding: 0.5rem; }
     .p-2\.5 { padding: 0.625rem; }
     .p-3 { padding: 0.75rem; }
     .p-3\.5 { padding: 0.875rem; }
     .p-4 { padding: 1rem; }
     .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pr-0\.5 { padding-right: 0.125rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-3\.5 { margin-top: 0.875rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
     .rounded-lg { border-radius: 0.5rem; }
     .rounded-xl { border-radius: 0.75rem; }
     .rounded-2xl { border-radius: 1rem; }
@@ -156,146 +228,88 @@
     .bg-emerald-600 { background-color: #059669; }
     .bg-amber-500 { background-color: #F59E0B; }
     .bg-rose-600 { background-color: #E11D48; }
-    .bg-rose-50 { background-color: #FFF1F2; }
-    .bg-slate-100 { background-color: #F1F5F9; }
-    .bg-slate-800 { background-color: #1E293B; }
-    .text-rose-500 { color: #F43F5E; }
-    .text-rose-600 { color: #E11D48; }
-    .text-slate-500 { color: #64748B; }
+    .bg-white { background-color: #1E293B; }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .bg-teal-50 { background-color: rgba(13, 148, 136, 0.18); }
+    .bg-teal-100 { background-color: rgba(20, 184, 166, 0.25); }
+    .bg-indigo-50 { background-color: rgba(79, 70, 229, 0.22); }
+    .bg-emerald-50 { background-color: rgba(16, 185, 129, 0.18); }
+    .bg-amber-50 { background-color: rgba(245, 158, 11, 0.16); }
+    .bg-amber-50\/40 { background-color: rgba(245, 158, 11, 0.12); }
+    .bg-amber-50\/50 { background-color: rgba(245, 158, 11, 0.14); }
+    .bg-rose-50 { background-color: rgba(225, 29, 72, 0.18); }
+    .bg-slate-50 { background-color: #0F172A; }
+    .bg-slate-100 { background-color: #334155; }
+    .bg-slate-800 { background-color: #0F172A; }
+    .bg-slate-900 { background-color: #020617; }
+    .text-slate-400 { color: #94A3B8; }
+    .text-slate-500 { color: #94A3B8; }
+    .text-slate-600 { color: #CBD5E1; }
+    .text-slate-700 { color: #E2E8F0; }
+    .text-slate-800 { color: #F1F5F9; }
+    .text-slate-900 { color: #F8FAFC; }
+    .text-teal-50 { color: #F0FDFA; }
+    .text-teal-700 { color: #2DD4BF; }
+    .text-teal-800 { color: #5EEAD4; }
+    .text-teal-900 { color: #99F6E4; }
+    .text-indigo-700 { color: #A5B4FC; }
+    .text-emerald-300 { color: #6EE7B7; }
+    .text-emerald-700 { color: #34D399; }
+    .text-amber-700 { color: #FBBF24; }
+    .text-amber-800 { color: #FCD34D; }
+    .text-amber-900 { color: #FDE68A; }
+    .text-rose-500 { color: #FB7185; }
+    .text-rose-600 { color: #FB7185; }
+    .text-rose-700 { color: #FDA4AF; }
     .border { border-width: 1px; border-style: solid; }
     .border-dashed { border-style: dashed; }
-    .border-slate-200 { border-color: #E2E8F0; }
-    .border-t { border-top-width: 1px; border-top-style: solid; }
-    .border-t-2 { border-top-width: 2px; border-top-style: solid; }
-    .border-t-slate-100 { border-top-color: #F1F5F9; }
-    .border-t-slate-200 { border-top-color: #E2E8F0; }
-    .border-t-slate-800 { border-top-color: #1E293B; }
-    button { border: none; background: transparent; cursor: pointer; font-family: inherit; }
-    .fixed { position: fixed; }
-    .sticky { position: sticky; }
-    .top-0 { top: 0; }
-    .top-16 { top: 4rem; }
-    .bottom-0 { bottom: 0; }
-    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
-    .z-20 { z-index: 20; }
-    .z-30 { z-index: 30; }
-    .z-50 { z-index: 50; }
-    .w-1\/5 { width: 20%; }
-    .w-2\.5 { width: 0.625rem; }
-    .h-2\.5 { height: 0.625rem; }
-    .w-3 { width: 0.75rem; }
-    .h-9 { height: 2.25rem; }
-    .w-8 { width: 2rem; }
-    .h-8 { height: 2rem; }
-    .w-10 { width: 2.5rem; }
-    .w-11 { width: 2.75rem; }
-    .w-24 { width: 5.5rem; }
-    .w-28 { width: 6.25rem; flex-shrink: 0; }
-    .h-11 { height: 2.75rem; }
-    .h-40 { height: 10rem; }
-    .h-48 { height: 12rem; }
-    .h-1\.5 { height: 0.375rem; }
-    .h-2 { height: 0.5rem; }
-    .max-h-\[420px\] { max-height: 420px; }
-    .max-h-\[86vh\] { max-height: 86vh; }
-    .overflow-y-auto { overflow-y: auto; }
-    .overflow-hidden { overflow: hidden; }
-    .whitespace-nowrap { white-space: nowrap; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    .text-\[9px\] { font-size: 9px; }
-    .text-\[10px\] { font-size: 10px; }
-    .text-\[11px\] { font-size: 11px; }
-    .text-xs { font-size: 0.75rem; line-height: 1rem; }
-    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .text-base { font-size: 1rem; line-height: 1.5rem; }
-    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
-    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
-    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
-    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
-    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
-    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-    .pt-1 { padding-top: 0.25rem; }
-    .pt-1\.5 { padding-top: 0.375rem; }
-    .pt-2 { padding-top: 0.5rem; }
-    .pt-2\.5 { padding-top: 0.625rem; }
-    .pb-2 { padding-bottom: 0.5rem; }
-    .pb-4 { padding-bottom: 1rem; }
-    .mt-0\.5 { margin-top: 0.125rem; }
-    .mt-1 { margin-top: 0.25rem; }
-    .mt-3 { margin-top: 0.75rem; }
-    .mt-3\.5 { margin-top: 0.875rem; }
-    .mb-2 { margin-bottom: 0.5rem; }
-    .mb-3 { margin-bottom: 0.75rem; }
-    .bg-white { background-color: #FFFFFF; }
-    .bg-teal-50 { background-color: #F0FDFA; }
-    .bg-teal-100 { background-color: #CCFBF1; }
-    .bg-indigo-50 { background-color: #EEF2FF; }
-    .bg-emerald-50 { background-color: #ECFDF5; }
-    .bg-amber-50 { background-color: #FFFBEB; }
-    .bg-slate-50 { background-color: #F8FAFC; }
-    .bg-slate-900 { background-color: #0F172A; }
-    .text-slate-400 { color: #94A3B8; }
-    .text-slate-600 { color: #475569; }
-    .text-slate-700 { color: #334155; }
-    .text-slate-800 { color: #1E293B; }
-    .text-slate-900 { color: #0F172A; }
-    .text-teal-700 { color: #0F766E; }
-    .text-teal-800 { color: #115E59; }
-    .text-indigo-700 { color: #4338CA; }
-    .text-emerald-700 { color: #047857; }
-    .text-amber-700 { color: #B45309; }
-    .text-amber-800 { color: #92400E; }
-    .text-amber-900 { color: #78350F; }
-    .text-rose-700 { color: #BE123C; }
-    .border-teal-200 { border-color: #99F6E4; }
+    .border-slate-200 { border-color: #334155; }
+    .border-teal-200 { border-color: rgba(45, 212, 191, 0.35); }
     .border-teal-400 { border-color: #2DD4BF; }
-    .border-indigo-200 { border-color: #C7D2FE; }
-    .border-indigo-300 { border-color: #A5B4FC; }
-    .border-emerald-200 { border-color: #A7F3D0; }
-    .border-amber-200 { border-color: #FDE68A; }
-    .border-b { border-bottom: 1px solid #E2E8F0; }
-    .shadow { box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
-    .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .shadow-md { box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
-    .shadow-lg { box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
+    .border-teal-500 { border-color: #14B8A6; }
+    .border-indigo-200 { border-color: rgba(129, 140, 248, 0.35); }
+    .border-indigo-300 { border-color: #818CF8; }
+    .border-emerald-200 { border-color: rgba(52, 211, 153, 0.35); }
+    .border-amber-200 { border-color: rgba(251, 191, 36, 0.35); }
+    .border-b { border-bottom: 1px solid #334155; }
+    .border-t { border-top: 1px solid #334155; }
+    .border-t-2 { border-top-width: 2px; border-top-style: solid; }
+    .border-t-slate-100 { border-top-color: #334155; }
+    .border-t-slate-200 { border-top-color: #334155; }
+    .border-t-slate-800 { border-top-color: #94A3B8; }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+    .shadow { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
+    .shadow-md { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .shadow-lg { box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5); }
+    .shadow-2xl { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75); }
     .bg-gradient-to-r.from-teal-600.to-indigo-600 {
-      background: linear-gradient(90deg, #0D9488 0%, #4F46E5 100%);
+      background: linear-gradient(90deg, #0F766E 0%, #4338CA 100%);
     }
     .bg-gradient-to-br.from-indigo-50.to-white {
-      background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 100%);
+      background: linear-gradient(135deg, #E0E7FF 0%, #FFFFFF 100%);
     }
     .bg-gradient-to-br.from-emerald-50.to-white {
-      background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%);
+      background: linear-gradient(135deg, #D1FAE5 0%, #FFFFFF 100%);
     }
     .bg-gradient-to-br.from-amber-50.to-white {
-      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 100%);
+      background: linear-gradient(135deg, #FEF3C7 0%, #FFFFFF 100%);
     }
     .bg-gradient-to-r.from-white.to-slate-50 {
-      background: linear-gradient(90deg, #FFFFFF 0%, #F8FAFC 100%);
+      background: linear-gradient(90deg, #FFFFFF 0%, #F1F5F9 100%);
     }
     .bg-gradient-to-r.from-teal-50.via-indigo-50.to-amber-50 {
-      background: linear-gradient(90deg, #F0FDFA 0%, #EEF2FF 50%, #FFFBEB 100%);
+      background: linear-gradient(90deg, #CCFBF1 0%, #E0E7FF 52%, #FEF3C7 100%);
     }
     @media print {
       header, footer, nav, #toast { display: none !important; }
-      body, .app-shell { background: #fff !important; box-shadow: none !important; padding: 0 !important; }
+      body, .app-shell { background: #fff !important; color: #000 !important; box-shadow: none !important; padding: 0 !important; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
     <!-- Header -->
-    <header class="sticky top-0 z-20 bg-white/95 border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
+    <header class="sticky top-0 z-20 border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2" style="background: #FFFFFF;">
       <div class="flex items-center gap-3 min-w-0">
         <div id="headerLogoIcon" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"></div>
         <div class="min-w-0">
@@ -310,8 +324,8 @@
       </div>
     </header>
 
-    <!-- Toast -->
-    <div id="toast" class="fixed top-16 left-1/2 z-50 hidden px-4 py-2 rounded-2xl bg-slate-900 text-white text-xs font-semibold shadow-lg" style="transform: translateX(-50%);"></div>
+    <!-- Toast (Screen Center) -->
+    <div id="toast" class="fixed left-1/2 top-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 text-amber-300 border border-amber-400 text-sm font-bold shadow-2xl text-center" style="transform: translate(-50%, -50%); min-width: 190px;"></div>
 
     <!-- Main Content -->
     <main id="mainContent" class="p-3.5 space-y-3.5"></main>
@@ -322,7 +336,7 @@
     </footer>
 
     <!-- Bottom Nav -->
-    <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন">
+    <nav class="bottom-nav fixed bottom-0 w-full z-30 px-2 py-2 flex items-center justify-around">
       <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn active">
         <div id="navIconDashboard" class="nav-pill"></div>
         <span class="text-[11px] font-semibold">ড্যাশবোর্ড</span>
@@ -347,12 +361,11 @@
   </div>
 
   <!-- Modal -->
-  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2" style="background: rgba(15, 23, 42, 0.55);">
-    <div id="modalBox" class="bg-white w-full max-h-[86vh] overflow-y-auto rounded-3xl p-4 shadow-2xl" style="max-width: 440px;"></div>
+  <div id="modalBackdrop" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2" style="background: rgba(15, 23, 42, 0.65);">
+    <div id="modalBox" class="w-full max-h-[86vh] overflow-y-auto rounded-3xl p-4 shadow-2xl border border-slate-200" style="max-width: 440px; background: linear-gradient(180deg, #FFFFFF 0%, #EEF2FF 100%); color: #0F172A;"></div>
   </div>
 
   <script>
-    // ==================== ILLUSTRATED SVG ICONS ====================
     const SVG_ICONS = {
       wallet: `<svg viewBox="0 0 32 32" class="w-6 h-6" fill="none"><rect x="3" y="7" width="26" height="19" rx="5.5" fill="#A7F3D0" stroke="#0F766E" stroke-width="1.8"/><path d="M7.5 7.5h17l-2-3.5a2.5 2.5 0 00-2.2-1.3H11.7a2.5 2.5 0 00-2.2 1.3l-2 3.5z" fill="#6EE7B7" stroke="#0F766E" stroke-width="1.4"/><rect x="20.5" y="13.5" width="9.5" height="6.5" rx="3.2" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.4"/><circle cx="24" cy="16.75" r="1.4" fill="#0F766E"/></svg>`,
       diamond: `<svg viewBox="0 0 32 32" class="w-6 h-6" fill="none"><path d="M8.5 5.5h15l5.5 7.2L16 27.5 3 12.7l5.5-7.2z" fill="#C7D2FE" stroke="#4338CA" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 12.7h26M16 5.5l-4.8 7.2L16 27.5l4.8-14.8L16 5.5z" stroke="#4338CA" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
@@ -369,7 +382,7 @@
       actSalary: `<svg viewBox="0 0 32 32" class="w-7 h-7" fill="none"><rect x="4" y="9" width="24" height="17" rx="4" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.8"/><path d="M11 9V6.8A2.3 2.3 0 0113.3 4.5h5.4A2.3 2.3 0 0121 6.8V9" stroke="#0F766E" stroke-width="1.8"/><path d="M16 14v7M12.5 17.5h7" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round"/></svg>`
     };
 
-    const STORAGE_KEY = 'betonbook_fresh_v1';
+    const STORAGE_KEY = 'hisabroksha_fresh_v1';
     const BN_MONTHS = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
     const BN_DAYS = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
     const ICON_BGS = [
@@ -383,6 +396,7 @@
     let currentMonthKey = getCurrentMonthKey();
     let incomeChartInstance = null;
     let categoryChartInstance = null;
+    let attendanceScrollTop = 0;
     let appData = loadData();
 
     function getCurrentMonthKey() {
@@ -406,6 +420,7 @@
           tiffinThresholdHours: 5,
           tiffinAutoRate: 50,
           hajiraBonusAmount: 800,
+          autoSaveAttendanceOT: true,
           categories: [
             { id: 'bazar', name: 'বাজার', color: '#F59E0B' },
             { id: 'transport', name: 'যাতায়াত', color: '#0284C7' },
@@ -433,6 +448,7 @@
             bonusEnabled: false,
             bonusType: 'eid',
             otHours: 0,
+            otManualOverride: false,
             tiffinManual: 0,
             hajiraBonusManual: null,
             attendance: {}
@@ -462,7 +478,7 @@
     function saveData(msg) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-        if (msg) showToast(msg);
+        if (msg) showToast('Save success');
       } catch (e) {
         showToast('ডেটা সেভ করতে সমস্যা হয়েছে');
       }
@@ -470,10 +486,11 @@
 
     function showToast(text) {
       const el = document.getElementById('toast');
-      el.textContent = text;
+      if (!el) return;
+      el.textContent = text === 'Save success' || /সেভ|আপডেট|কপি|রিস্টোর|রিসেট|পরিবর্তন/.test(text) ? 'Save success' : text;
       el.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 1500);
     }
 
     function escapeHtml(str) {
@@ -513,6 +530,18 @@
       return new Date(y, m, 0).getDate();
     }
 
+    function getDailyOTSum(sal, mk) {
+      const att = (sal && sal.attendance) || {};
+      const daysInMonth = getDaysInMonth(mk);
+      let total = 0;
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${mk}-${String(day).padStart(2, '0')}`;
+        const rec = att[dateStr];
+        if (rec) total += Math.max(0, parseNum(rec.otHours));
+      }
+      return total;
+    }
+
     function changeMonth(delta) {
       const [y, m] = currentMonthKey.split('-').map(Number);
       const d = new Date(y, m - 1 + delta, 1);
@@ -530,11 +559,12 @@
           earnings: prev ? prev.earnings.map((e, i) => ({ ...e, id: `e_${mk}_${i}` })) : [
             { id: 's1', label: 'মূল বেতন', amount: 0, isBasic: true }
           ],
-          deductions: prev ? (prev.deductions || []).map((d, i) => ({ ...d, id: `d_${mk}_${i}` })) : [],
+          deductions: prev ? prev.deductions.map((d, i) => ({ ...d, id: `d_${mk}_${i}` })) : [],
           bonusAmount: 0,
           bonusEnabled: false,
           bonusType: 'eid',
           otHours: 0,
+          otManualOverride: false,
           tiffinManual: 0,
           hajiraBonusManual: null,
           attendance: {}
@@ -545,23 +575,17 @@
 
     function computeOTRate(mk) {
       const s = appData.settings;
-      const sal = ensureMonthSalary(mk);
-      if (s.otMode === 'auto') {
-        const basic = (sal.earnings.find(e => e.isBasic) || sal.earnings[0] || { amount: 0 }).amount || 0;
-        const denom = Math.max(1, (s.workingDays || 26) * (s.hoursPerDay || 8));
-        return (basic / denom) * (s.otMultiplier || 1.5);
-      }
-      return Number(s.otFixedRate) || 0;
+      s.otMode = 'fixed';
+      return Math.max(0, parseNum(s.otFixedRate));
     }
 
     function getMonthSummary(mk) {
       const sal = ensureMonthSalary(mk);
       const earningsTotal = sal.earnings.reduce((a, b) => a + (Number(b.amount) || 0), 0);
-      const deductionsTotal = (sal.deductions || []).reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const deductionsTotal = sal.deductions.reduce((a, b) => a + (Number(b.amount) || 0), 0);
       const bonusActive = sal.bonusEnabled !== false;
       const bonus = bonusActive ? (Number(sal.bonusAmount) || 0) : 0;
       const otRate = computeOTRate(mk);
-      const otPay = (Number(sal.otHours) || 0) * otRate;
 
       const att = sal.attendance || {};
       const daysInMonth = getDaysInMonth(mk);
@@ -570,6 +594,7 @@
       let absentCount = 0;
       let holidayCount = 0;
       let highOTDays = 0;
+      let dailyOTSum = 0;
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dateStr = `${mk}-${String(day).padStart(2, '0')}`;
@@ -578,10 +603,15 @@
         else if (rec.status === 'HD') halfDayCount++;
         else if (rec.status === 'A') absentCount++;
         else if (rec.status === 'H') holidayCount++;
-        if (parseNum(rec.otHours) >= parseNum(appData.settings.tiffinThresholdHours || 5)) {
+        const dayOT = Math.max(0, parseNum(rec.otHours));
+        dailyOTSum += dayOT;
+        if (dayOT >= parseNum(appData.settings.tiffinThresholdHours || 5)) {
           highOTDays++;
         }
       }
+
+      const otHoursEffective = sal.otManualOverride ? Math.max(0, parseNum(sal.otHours)) : (dailyOTSum > 0 ? dailyOTSum : Math.max(0, parseNum(sal.otHours)));
+      const otPay = otHoursEffective * otRate;
 
       const effectivePresent = presentCount + (halfDayCount * 0.5);
       const targetWorkingDays = Math.max(1, parseNum(appData.settings.workingDays) || 26);
@@ -603,7 +633,7 @@
       const balance = totalIncome - totalExpense - monthSaved;
 
       return {
-        earningsTotal, deductionsTotal, bonus, otRate, otPay,
+        earningsTotal, deductionsTotal, bonus, otRate, otHoursEffective, otPay,
         presentCount, halfDayCount, effectivePresent, absentCount, holidayCount,
         hajiraBonus, autoHajiraBonus, tiffinTotal, tiffinAuto,
         totalIncome, totalExpense, monthSaved, balance, monthExpenses
@@ -643,6 +673,11 @@
     }
 
     function renderCurrentTab() {
+      const prevAttList = document.getElementById('attendanceSheetList');
+      if (activeTab === 'salary' && prevAttList) {
+        attendanceScrollTop = prevAttList.scrollTop;
+      }
+
       const main = document.getElementById('mainContent');
       if (activeTab === 'dashboard') main.innerHTML = renderDashboard();
       else if (activeTab === 'expenses') main.innerHTML = renderExpenses();
@@ -651,6 +686,41 @@
       else main.innerHTML = renderSettings();
 
       if (activeTab === 'dashboard') requestAnimationFrame(renderCharts);
+      if (activeTab === 'salary') {
+        requestAnimationFrame(() => {
+          const nextAttList = document.getElementById('attendanceSheetList');
+          if (nextAttList && attendanceScrollTop > 0) {
+            nextAttList.scrollTop = attendanceScrollTop;
+          }
+        });
+      }
+    }
+
+    function renderOfflineFallbackChart(sum) {
+      const c1 = document.getElementById('incomeExpenseChart');
+      if (c1 && c1.parentElement) {
+        const maxVal = Math.max(1, sum.totalIncome, sum.otPay, sum.totalExpense, sum.monthSaved);
+        const bars = [
+          { label: 'আয়', val: sum.totalIncome, color: '#0F766E' },
+          { label: 'OT', val: sum.otPay, color: '#4338CA' },
+          { label: 'খরচ', val: sum.totalExpense, color: '#E11D48' },
+          { label: 'সঞ্চয়', val: sum.monthSaved, color: '#D97706' }
+        ];
+        c1.parentElement.innerHTML = `
+          <div class="h-full flex items-end justify-around gap-3 px-2 pt-4 pb-1">
+            ${bars.map(b => {
+              const pct = Math.max(6, Math.round((Math.max(0, b.val) / maxVal) * 100));
+              return `
+                <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                  <span class="text-[10px] font-bold text-slate-700 tabular-nums">${formatMoney(b.val)}</span>
+                  <div class="w-full max-w-[44px] rounded-t-xl" style="height:${pct}%;background:${b.color}"></div>
+                  <span class="text-[11px] font-bold text-slate-800">${b.label}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
     }
 
     function renderDashboard() {
@@ -668,22 +738,22 @@
 
       return `
         <section class="hero-gradient text-white rounded-3xl p-4 shadow-md">
-          <div class="flex items-center justify-between text-xs text-white/90">
+          <div class="flex items-center justify-between text-xs text-teal-50">
             <span>হাতে থাকা ব্যালেন্স</span>
             <span>${formatMonthLabel(currentMonthKey)}</span>
           </div>
           <div class="text-3xl font-bold mt-1 tabular-nums">${formatMoney(sum.balance)}</div>
           <div class="grid grid-cols-3 gap-2 mt-3.5 text-center">
-            <div class="rounded-2xl p-2" style="background: rgba(255,255,255,0.16);">
-              <div class="text-[10px] text-white/90">মোট আয়</div>
+            <div class="bg-white/15 rounded-2xl p-2">
+              <div class="text-[10px] text-teal-50">মোট আয়</div>
               <div class="text-sm font-bold tabular-nums">${formatMoney(sum.totalIncome)}</div>
             </div>
-            <div class="rounded-2xl p-2" style="background: rgba(255,255,255,0.16);">
-              <div class="text-[10px] text-white/90">মোট খরচ</div>
+            <div class="bg-white/15 rounded-2xl p-2">
+              <div class="text-[10px] text-teal-50">মোট খরচ</div>
               <div class="text-sm font-bold tabular-nums">${formatMoney(sum.totalExpense)}</div>
             </div>
-            <div class="rounded-2xl p-2" style="background: rgba(255,255,255,0.16);">
-              <div class="text-[10px] text-white/90">সঞ্চয়</div>
+            <div class="bg-white/15 rounded-2xl p-2">
+              <div class="text-[10px] text-teal-50">সঞ্চয়</div>
               <div class="text-sm font-bold tabular-nums">${formatMoney(sum.monthSaved)}</div>
             </div>
           </div>
@@ -728,7 +798,7 @@
             <span class="text-[10px] font-semibold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">${formatMoney(sum.totalExpense)}</span>
           </div>
           ${catEntries.length === 0 ? `<p class="text-xs text-slate-400 text-center py-4">এই মাসে কোনো খরচ নেই</p>` : `
-            <div class="grid grid-cols-[148px_1fr] gap-3 items-center">
+            <div class="grid grid-cols-2 gap-3 items-center">
               <div class="chart-shell h-40 flex items-center justify-center">
                 <canvas id="categoryChart"></canvas>
                 <div class="donut-center">
@@ -765,7 +835,7 @@
               const ms = getMonthSummary(mk);
               const active = mk === currentMonthKey;
               return `
-                <div onclick="openMonthDetail('${mk}')" class="rounded-2xl border ${active ? 'border-indigo-300 bg-gradient-to-r from-teal-50 via-indigo-50 to-amber-50' : 'border-slate-200 bg-gradient-to-r from-white to-slate-50'} p-3 flex items-center justify-between gap-2" style="cursor:pointer;">
+                <div onclick="openMonthDetail('${mk}')" class="cursor-pointer rounded-2xl border ${active ? 'border-indigo-300 bg-gradient-to-r from-teal-50 via-indigo-50 to-amber-50' : 'border-slate-200 bg-gradient-to-r from-white to-slate-50'} p-3 flex items-center justify-between gap-2">
                   <div>
                     <div class="text-sm font-bold text-slate-900">${formatMonthLabel(mk)}</div>
                     <div class="text-[11px] text-slate-600">খরচ: ${formatMoney(ms.totalExpense)} · সঞ্চয়: ${formatMoney(ms.monthSaved)}</div>
@@ -780,8 +850,11 @@
     }
 
     function renderCharts() {
-      if (typeof Chart === 'undefined') return;
       const sum = getMonthSummary(currentMonthKey);
+      if (typeof Chart === 'undefined') {
+        renderOfflineFallbackChart(sum);
+        return;
+      }
       const c1 = document.getElementById('incomeExpenseChart');
       if (c1) {
         if (incomeChartInstance) incomeChartInstance.destroy();
@@ -815,7 +888,7 @@
             plugins: {
               legend: { display: false },
               tooltip: {
-                backgroundColor: '#1E1B4B',
+                backgroundColor: '#0F172A',
                 padding: 10,
                 cornerRadius: 12,
                 displayColors: false,
@@ -823,11 +896,11 @@
               }
             },
             scales: {
-              x: { grid: { display: false }, border: { display: false }, ticks: { color: '#1E293B', font: { family: "'Noto Serif Bengali', serif", weight: '700', size: 11 } } },
+              x: { grid: { display: false }, border: { display: false }, ticks: { color: '#E2E8F0', font: { family: "'Noto Serif Bengali', serif", weight: '700', size: 11 } } },
               y: {
-                grid: { color: 'rgba(99,102,241,0.14)', drawBorder: false },
+                grid: { color: 'rgba(148,163,184,0.16)', drawBorder: false },
                 border: { display: false },
-                ticks: { color: '#475569', font: { family: "'Noto Serif Bengali', serif", size: 10 }, callback: v => v >= 1000 ? `${toBnDigits(Math.round(v / 1000))}হ` : toBnDigits(v) }
+                ticks: { color: '#94A3B8', font: { family: "'Noto Serif Bengali', serif", size: 10 }, callback: v => v >= 1000 ? `${toBnDigits(Math.round(v / 1000))}হ` : toBnDigits(v) }
               }
             }
           }
@@ -849,7 +922,7 @@
               datasets: [{
                 data: entries.map(([, v]) => v),
                 backgroundColor: entries.map(([id]) => catMap[id]?.color || '#64748B'),
-                borderColor: '#FFFFFF',
+                borderColor: '#1E293B',
                 borderWidth: 3,
                 hoverOffset: 6
               }]
@@ -910,6 +983,35 @@
       `;
     }
 
+    function syncSalaryInputsToState() {
+      const sal = ensureMonthSalary(currentMonthKey);
+      const bonusEnabledEl = document.getElementById('bonusEnabledInput');
+      const bonusTypeEl = document.getElementById('bonusTypeInput');
+      const bonusEl = document.getElementById('bonusInput');
+      const otEl = document.getElementById('otHoursInput');
+      const tiffinEl = document.getElementById('tiffinManualInput');
+      const hajiraEl = document.getElementById('hajiraBonusManualInput');
+
+      if (bonusEnabledEl) sal.bonusEnabled = bonusEnabledEl.checked;
+      if (bonusTypeEl) sal.bonusType = bonusTypeEl.value;
+      if (bonusEl) {
+        const amt = parseNum(bonusEl.value);
+        sal.bonusAmount = amt;
+        if (amt === 0 && bonusEnabledEl) sal.bonusEnabled = false;
+      }
+      if (otEl) {
+        const val = Math.max(0, parseNum(otEl.value));
+        const dailySum = getDailyOTSum(sal, currentMonthKey);
+        sal.otHours = val;
+        sal.otManualOverride = dailySum > 0 ? (val !== dailySum) : (val > 0);
+      }
+      if (tiffinEl) sal.tiffinManual = parseNum(tiffinEl.value);
+      if (hajiraEl) {
+        const hb = normalizeDigitsToEn(hajiraEl.value).trim();
+        sal.hajiraBonusManual = hb === '' ? null : parseNum(hb);
+      }
+    }
+
     function renderSalary() {
       const sal = ensureMonthSalary(currentMonthKey);
       const sum = getMonthSummary(currentMonthKey);
@@ -924,7 +1026,7 @@
         const isFriday = dow === 5;
         const rec = sal.attendance[dateStr] || { status: '', holidayReason: '', leaveNote: '', otHours: 0 };
         rows.push(`
-          <div class="rounded-2xl border ${isFriday ? 'border-amber-200 bg-amber-50' : 'border-slate-200 bg-white'} p-2.5 space-y-2">
+          <div class="rounded-2xl border ${isFriday ? 'border-amber-200 bg-amber-50/50' : 'border-slate-200 bg-white'} p-2.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-[82px]">
                 <div class="text-xs font-bold text-slate-900">${toBnDigits(String(day).padStart(2, '0'))} ${BN_MONTHS[d.getMonth()].slice(0, 3)}</div>
@@ -940,7 +1042,7 @@
             <div class="grid grid-cols-3 gap-1.5">
               <input value="${escapeHtml(rec.holidayReason || '')}" onchange="updateAttField('${dateStr}','holidayReason',this.value)" placeholder="ছুটির কারণ" class="rounded-xl border border-slate-200 px-2 py-1 text-[11px]" />
               <input value="${escapeHtml(rec.leaveNote || '')}" onchange="updateAttField('${dateStr}','leaveNote',this.value)" placeholder="নোট/অগ্রিম" class="rounded-xl border border-slate-200 px-2 py-1 text-[11px]" />
-              <input type="text" inputmode="decimal" value="${toBnDigits(rec.otHours || 0)}" onchange="updateAttField('${dateStr}','otHours',parseNum(this.value))" placeholder="OT ঘণ্টা" class="rounded-xl border border-slate-200 px-2 py-1 text-[11px]" />
+              <input type="text" inputmode="decimal" value="${toBnDigits(rec.otHours || 0)}" onchange="updateAttField('${dateStr}','otHours',this.value)" placeholder="OT ঘণ্টা" class="rounded-xl border border-slate-200 px-2 py-1 text-[11px]" />
             </div>
           </div>
         `);
@@ -967,7 +1069,7 @@
             `).join('')}
           </div>
 
-          <div class="border-t border-t-slate-100 pt-2.5 space-y-2">
+          <div class="border-t border-slate-100 pt-2.5 space-y-2">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-rose-700">কর্তনসমূহ</span>
               <button onclick="addSalaryItem('deductions')" class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 text-[11px] font-bold">+ কর্তন যোগ</button>
@@ -982,10 +1084,10 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <div class="rounded-2xl border border-amber-200 bg-amber-50 p-2.5 space-y-1.5">
+            <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-2.5 space-y-1.5">
               <div class="flex items-center justify-between gap-1">
                 <label class="text-[11px] font-bold text-amber-900">ঈদ / কোরবানি বোনাস</label>
-                <label class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-900" style="cursor:pointer;">
+                <label class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-900 cursor-pointer">
                   <input type="checkbox" id="bonusEnabledInput" ${sal.bonusEnabled !== false ? 'checked' : ''} />
                   চালু
                 </label>
@@ -996,11 +1098,11 @@
                 <option value="other" ${sal.bonusType === 'other' ? 'selected' : ''}>বিশেষ বোনাস</option>
               </select>
               <input type="text" inputmode="decimal" id="bonusInput" value="${toBnDigits(sal.bonusAmount || 0)}" placeholder="বোনাসের টাকা" class="w-full rounded-xl border border-amber-200 bg-white px-2.5 py-1.5 text-xs font-bold" />
-              <div class="text-[10px] text-amber-800">শুধু ${formatMonthLabel(currentMonthKey)}-এর হিসাবে যোগ হবে</div>
             </div>
             <div>
               <label class="text-[11px] text-slate-500">মাসিক ওভারটাইম ঘণ্টা</label>
-              <input type="text" inputmode="decimal" id="otHoursInput" value="${toBnDigits(sal.otHours || 0)}" class="w-full rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold mt-0.5" />
+              <input type="text" inputmode="decimal" id="otHoursInput" value="${toBnDigits(sum.otHoursEffective)}" class="w-full rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold mt-0.5" />
+              <div class="text-[10px] text-slate-500 mt-1">OT টাকা: <strong class="text-indigo-700">${formatMoney(sum.otPay)}</strong></div>
             </div>
           </div>
 
@@ -1016,7 +1118,7 @@
           </div>
 
           <div class="flex items-center justify-between pt-1 gap-2 flex-wrap">
-            <span class="text-xs text-slate-600">OT রেট: <strong>${formatMoney(sum.otRate)}</strong>/ঘণ্টা · টিফিন (${toBnDigits(s.tiffinThresholdHours || 5)}ঘণ্টা+ অটো): <strong>${formatMoney(sum.tiffinAuto)}</strong></span>
+            <span class="text-xs text-slate-600">রেট: <strong>${formatMoney(sum.otRate)}</strong>/ঘণ্টা · টিফিন (${toBnDigits(s.tiffinThresholdHours || 5)}ঘণ্টা+): <strong>${formatMoney(sum.tiffinAuto)}</strong></span>
             <button onclick="saveSalaryForm()" class="px-4 py-2 rounded-2xl bg-teal-700 text-white text-xs font-bold shadow">সব হিসাব সেভ করুন</button>
           </div>
         </div>
@@ -1029,21 +1131,18 @@
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="text-[11px] text-slate-500">হিসাব মোড</label>
-              <select id="salOTMode" class="w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs mt-0.5">
-                <option value="fixed" ${s.otMode === 'fixed' ? 'selected' : ''}>ফিক্সড রেট</option>
-                <option value="auto" ${s.otMode === 'auto' ? 'selected' : ''}>মূল বেতন অটো</option>
-              </select>
+              <div class="w-full rounded-xl border border-slate-200 bg-slate-100 px-2 py-1.5 text-xs mt-0.5 font-bold text-slate-700">ম্যানুয়াল রেট</div>
             </div>
             <div>
-              <label class="text-[11px] text-slate-500">ফিক্সড রেট/ঘণ্টা</label>
+              <label class="text-[11px] text-slate-500">ম্যানুয়াল রেট/ঘণ্টা</label>
               <input type="text" inputmode="decimal" id="salOTFixedRate" value="${toBnDigits(s.otFixedRate)}" class="w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs font-bold mt-0.5" />
             </div>
             <div>
-              <label class="text-[11px] text-slate-500">ওভারটাইম গুণিতক</label>
-              <input type="text" inputmode="decimal" id="salOTMultiplier" value="${toBnDigits(s.otMultiplier || 1.5)}" class="w-full rounded-xl border border-slate-200 px-2 py-1.5 text-xs font-bold mt-0.5" />
+              <label class="text-[11px] text-slate-500">মোট OT ঘণ্টা</label>
+              <div class="w-full rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs mt-0.5 font-bold text-indigo-700 tabular-nums">${toBnDigits(sum.otHoursEffective)} ঘণ্টা</div>
             </div>
           </div>
-          <button onclick="saveInlineOTRate()" class="w-full py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">ওভারটাইম রেট সেভ ও অটো হিসাব করুন</button>
+          <button onclick="saveInlineOTRate()" class="w-full py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">ম্যানুয়াল OT রেট সেভ ও হিসাব করুন</button>
         </div>
 
         <div class="card p-4 space-y-2.5">
@@ -1052,9 +1151,15 @@
               <h3 class="text-sm font-bold">মাসিক হাজিরা শিট (উপস্থিত / হাফ / অনুপস্থিত / ছুটি)</h3>
               <p class="text-[10px] text-slate-500">উপস্থিত: ${toBnDigits(sum.presentCount)} · হাফ-ডে: ${toBnDigits(sum.halfDayCount)} · অনুপস্থিত: ${toBnDigits(sum.absentCount)} · ছুটি: ${toBnDigits(sum.holidayCount)}</p>
             </div>
-            <button onclick="markWeekdaysPresent()" class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold">কর্মদিবস উপস্থিত করুন</button>
+            <div class="flex items-center gap-2 flex-wrap">
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-teal-50 text-teal-800 text-[11px] font-bold cursor-pointer">
+                <input type="checkbox" ${s.autoSaveAttendanceOT !== false ? 'checked' : ''} onchange="toggleAutoSaveAttendanceOT(this.checked)" />
+                অটো সেভ
+              </label>
+              <button onclick="markWeekdaysPresent()" class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-bold">কর্মদিবস উপস্থিত করুন</button>
+            </div>
           </div>
-          <div class="space-y-2 max-h-[420px] overflow-y-auto">${rows.join('')}</div>
+          <div id="attendanceSheetList" onscroll="attendanceScrollTop = this.scrollTop" class="space-y-2 max-h-[420px] overflow-y-auto pr-0.5">${rows.join('')}</div>
         </div>
       `;
     }
@@ -1111,7 +1216,7 @@
             <label class="text-[11px] text-slate-500">আইকন নির্বাচন</label>
             <div class="grid grid-cols-4 gap-2 mt-1">
               ${['wallet', 'diamond', 'shield', 'rocket'].map(k => `
-                <button onclick="setAppIcon('${k}')" class="p-2.5 rounded-2xl border flex items-center justify-center ${s.appIcon === k ? 'border-teal-400 bg-teal-50' : 'border-slate-200'}">${SVG_ICONS[k]}</button>
+                <button onclick="setAppIcon('${k}')" class="p-2.5 rounded-2xl border flex items-center justify-center ${s.appIcon === k ? 'border-teal-500 bg-teal-50' : 'border-slate-200'}">${SVG_ICONS[k]}</button>
               `).join('')}
             </div>
           </div>
@@ -1119,7 +1224,7 @@
             <label class="text-[11px] text-slate-500">আইকন ব্যাকগ্রাউন্ড রঙ</label>
             <div class="grid grid-cols-4 gap-2 mt-1">
               ${ICON_BGS.map(bg => `
-                <button onclick="setAppIconBg('${bg.value}')" class="h-9 rounded-xl border border-slate-200" style="background:${bg.value}" title="${bg.label}"></button>
+                <button onclick="setAppIconBg('${bg.value}')" class="h-9 rounded-xl border ${s.appIconBg === bg.value ? 'border-slate-900 ring-2 ring-teal-400' : 'border-slate-200'}" style="background:${bg.value}" title="${bg.label}"></button>
               `).join('')}
             </div>
           </div>
@@ -1129,14 +1234,7 @@
           <h3 class="text-sm font-bold">ওভারটাইম, হাজিরা বোনাস ও টিফিন নিয়ম</h3>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="text-[11px] text-slate-500">ওভারটাইম হিসাব মোড</label>
-              <select id="setOTMode" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs mt-0.5">
-                <option value="fixed" ${s.otMode === 'fixed' ? 'selected' : ''}>ফিক্সড রেট</option>
-                <option value="auto" ${s.otMode === 'auto' ? 'selected' : ''}>মূল বেতন থেকে অটো</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-500">ফিক্সড ওভারটাইম রেট / ঘণ্টা</label>
+              <label class="text-[11px] text-slate-500">ম্যানুয়াল OT রেট / ঘণ্টা</label>
               <input type="text" inputmode="decimal" id="setOTRate" value="${toBnDigits(s.otFixedRate)}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs mt-0.5" />
             </div>
             <div>
@@ -1146,10 +1244,6 @@
             <div>
               <label class="text-[11px] text-slate-500">দৈনিক ঘণ্টা</label>
               <input type="text" inputmode="decimal" id="setHoursPerDay" value="${toBnDigits(s.hoursPerDay)}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs mt-0.5" />
-            </div>
-            <div>
-              <label class="text-[11px] text-slate-500">ওভারটাইম গুণিতক</label>
-              <input type="text" inputmode="decimal" id="setOTMultiplier" value="${toBnDigits(s.otMultiplier)}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs mt-0.5" />
             </div>
             <div>
               <label class="text-[11px] text-slate-500">হাজিরা বোনাস</label>
@@ -1164,7 +1258,10 @@
               <input type="text" inputmode="decimal" id="setTiffinAuto" value="${toBnDigits(s.tiffinAutoRate)}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs mt-0.5" />
             </div>
           </div>
-          <button onclick="saveSettingsForm()" class="w-full py-2.5 rounded-2xl bg-teal-700 text-white text-xs font-bold shadow">সেটিংস সেভ করুন</button>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pt-1">
+            <input type="checkbox" id="setAutoSaveAttOT" ${s.autoSaveAttendanceOT !== false ? 'checked' : ''} />
+            হাজিরা ও ওভারটাইম অটো সেভ চালু রাখুন
+          </label>
         </div>
 
         <div class="card p-4 space-y-2.5">
@@ -1187,7 +1284,7 @@
           <h3 class="text-sm font-bold">ব্যাকআপ, এক্সপোর্ট ও রিসেট</h3>
           <div class="grid grid-cols-2 gap-2">
             <button onclick="exportJSON()" class="py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold">ব্যাকআপ ডাউনলোড</button>
-            <label class="py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold text-center" style="cursor:pointer;">
+            <label class="py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold text-center cursor-pointer">
               ব্যাকআপ রিস্টোর
               <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
             </label>
@@ -1197,20 +1294,21 @@
             <button onclick="resetAllData()" class="py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">সব ডেটা রিসেট</button>
           </div>
         </div>
+
+        <button onclick="saveSettingsForm()" class="w-full py-3 rounded-2xl bg-teal-700 text-white text-sm font-bold shadow-md">সব কাস্টমাইজেশন সেভ করুন</button>
       `;
     }
 
-    // ==================== ACTIONS ====================
     function setAppIcon(k) {
       appData.settings.appIcon = k;
-      saveData('অ্যাপ আইকন পরিবর্তন হয়েছে');
+      saveData('Save success');
       updateHeader();
       renderCurrentTab();
     }
 
     function setAppIconBg(bg) {
       appData.settings.appIconBg = bg;
-      saveData('আইকন ব্যাকগ্রাউন্ড পরিবর্তন হয়েছে');
+      saveData('Save success');
       updateHeader();
       renderCurrentTab();
     }
@@ -1218,30 +1316,36 @@
     function saveSettingsForm() {
       appData.settings.userName = document.getElementById('setName').value.trim() || 'ব্যবহারকারী';
       appData.settings.currency = document.getElementById('setCurrency').value.trim() || '৳';
-      appData.settings.otMode = document.getElementById('setOTMode').value;
-      appData.settings.otFixedRate = parseNum(document.getElementById('setOTRate').value);
+      appData.settings.otMode = 'fixed';
+      appData.settings.otFixedRate = Math.max(0, parseNum(document.getElementById('setOTRate').value));
       appData.settings.workingDays = parseNum(document.getElementById('setWorkingDays').value) || 26;
       appData.settings.hoursPerDay = parseNum(document.getElementById('setHoursPerDay').value) || 8;
-      appData.settings.otMultiplier = parseNum(document.getElementById('setOTMultiplier').value) || 1.5;
       appData.settings.hajiraBonusAmount = parseNum(document.getElementById('setHajiraBonus').value);
       appData.settings.tiffinThresholdHours = parseNum(document.getElementById('setTiffinThreshold').value) || 5;
       appData.settings.tiffinAutoRate = parseNum(document.getElementById('setTiffinAuto').value);
-      saveData('সেটিংস সেভ হয়েছে');
+      const autoSaveEl = document.getElementById('setAutoSaveAttOT');
+      if (autoSaveEl) appData.settings.autoSaveAttendanceOT = autoSaveEl.checked;
+      saveData('Save success');
       updateHeader();
       renderCurrentTab();
     }
 
     function saveInlineOTRate() {
-      appData.settings.otMode = document.getElementById('salOTMode').value;
-      appData.settings.otFixedRate = parseNum(document.getElementById('salOTFixedRate').value);
-      appData.settings.otMultiplier = parseNum(document.getElementById('salOTMultiplier').value) || 1.5;
-      saveData('ওভারটাইম রেট আপডেট হয়েছে');
+      syncSalaryInputsToState();
+      appData.settings.otMode = 'fixed';
+      appData.settings.otFixedRate = Math.max(0, parseNum(document.getElementById('salOTFixedRate').value));
+      saveData('Save success');
       renderCurrentTab();
+    }
+
+    function toggleAutoSaveAttendanceOT(enabled) {
+      appData.settings.autoSaveAttendanceOT = !!enabled;
+      saveData('Save success');
     }
 
     function addCategoryItem() {
       appData.settings.categories.push({ id: 'cat_' + Date.now(), name: 'নতুন ক্যাটাগরি', color: '#0D9488' });
-      saveData('ক্যাটাগরি যোগ হয়েছে');
+      saveData('Save success');
       renderCurrentTab();
     }
 
@@ -1255,11 +1359,12 @@
     function removeCategory(idx) {
       if (appData.settings.categories.length <= 1) return;
       appData.settings.categories.splice(idx, 1);
-      saveData('ক্যাটাগরি মুছে ফেলা হয়েছে');
+      saveData('Save success');
       renderCurrentTab();
     }
 
     function addSalaryItem(type) {
+      syncSalaryInputsToState();
       const sal = ensureMonthSalary(currentMonthKey);
       sal[type].push({ id: 's_' + Date.now(), label: 'নতুন খাত', amount: 0, isBasic: false });
       renderCurrentTab();
@@ -1273,15 +1378,17 @@
     }
 
     function removeSalaryItem(type, idx) {
+      syncSalaryInputsToState();
       const sal = ensureMonthSalary(currentMonthKey);
       sal[type].splice(idx, 1);
       renderCurrentTab();
     }
 
     function setBasicItem(idx) {
+      syncSalaryInputsToState();
       const sal = ensureMonthSalary(currentMonthKey);
       sal.earnings.forEach((e, i) => { e.isBasic = i === idx; });
-      saveData('মূল বেতন আপডেট হয়েছে');
+      saveData('Save success');
       renderCurrentTab();
     }
 
@@ -1294,43 +1401,46 @@
       cur.deductions = (prev.deductions || []).map((d, i) => ({ ...d, id: `cp_d_${Date.now()}_${i}` }));
       cur.bonusAmount = 0;
       cur.bonusEnabled = false;
-      saveData(`${formatMonthLabel(keys[keys.length - 1])} থেকে বেতন কপি হয়েছে (বোনাস বাদে)`);
+      saveData('Save success');
       renderCurrentTab();
     }
 
     function saveSalaryForm() {
-      const sal = ensureMonthSalary(currentMonthKey);
-      sal.bonusEnabled = document.getElementById('bonusEnabledInput').checked;
-      sal.bonusType = document.getElementById('bonusTypeInput').value;
-      const amt = parseNum(document.getElementById('bonusInput').value);
-      sal.bonusAmount = amt;
-      if (amt === 0) sal.bonusEnabled = false;
-      sal.otHours = parseNum(document.getElementById('otHoursInput').value);
-      sal.tiffinManual = parseNum(document.getElementById('tiffinManualInput').value);
-      const hb = normalizeDigitsToEn(document.getElementById('hajiraBonusManualInput').value).trim();
-      sal.hajiraBonusManual = hb === '' ? null : parseNum(hb);
-      saveData('সব হিসাব সেভ হয়েছে');
+      syncSalaryInputsToState();
+      saveData('Save success');
       renderCurrentTab();
     }
 
     function setAttendance(dateStr, status) {
+      syncSalaryInputsToState();
       const sal = ensureMonthSalary(currentMonthKey);
       const cur = sal.attendance[dateStr] || { status: '', holidayReason: '', leaveNote: '', otHours: 0 };
       cur.status = cur.status === status ? '' : status;
       sal.attendance[dateStr] = cur;
-      saveData();
+      const shouldNotify = appData.settings.autoSaveAttendanceOT !== false;
+      saveData(shouldNotify ? 'Save success' : '');
       renderCurrentTab();
     }
 
     function updateAttField(dateStr, field, value) {
+      syncSalaryInputsToState();
       const sal = ensureMonthSalary(currentMonthKey);
       const cur = sal.attendance[dateStr] || { status: '', holidayReason: '', leaveNote: '', otHours: 0 };
-      cur[field] = value;
+      cur[field] = field === 'otHours' ? Math.max(0, parseNum(value)) : value;
       sal.attendance[dateStr] = cur;
-      saveData();
+      const shouldNotify = appData.settings.autoSaveAttendanceOT !== false;
+      if (field === 'otHours') {
+        sal.otManualOverride = false;
+        sal.otHours = getDailyOTSum(sal, currentMonthKey);
+        saveData(shouldNotify ? 'Save success' : '');
+        renderCurrentTab();
+      } else {
+        saveData(shouldNotify ? 'Save success' : '');
+      }
     }
 
     function markWeekdaysPresent() {
+      syncSalaryInputsToState();
       const sal = ensureMonthSalary(currentMonthKey);
       const days = getDaysInMonth(currentMonthKey);
       for (let day = 1; day <= days; day++) {
@@ -1340,13 +1450,13 @@
           sal.attendance[dateStr] = { ...(sal.attendance[dateStr] || {}), status: 'P' };
         }
       }
-      saveData('কর্মদিবসগুলো উপস্থিত করা হয়েছে');
+      saveData('Save success');
       renderCurrentTab();
     }
 
     function deleteExpense(id) {
       appData.expenses = appData.expenses.filter(e => e.id !== id);
-      saveData('খরচ মুছে ফেলা হয়েছে');
+      saveData('Save success');
       renderCurrentTab();
     }
 
@@ -1397,13 +1507,14 @@
       } else {
         appData.expenses.push({ id: 'e_' + Date.now(), monthKey, date, categoryId, amount, note });
       }
-      saveData('খরচ সেভ হয়েছে');
+      saveData('Save success');
       closeModal();
       renderCurrentTab();
     }
 
     function openOTQuickModal() {
       const sal = ensureMonthSalary(currentMonthKey);
+      const sum = getMonthSummary(currentMonthKey);
       openModal(`
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-bold">ওভারটাইম আপডেট</h3>
@@ -1411,7 +1522,7 @@
         </div>
         <div class="space-y-2.5">
           <label class="text-xs text-slate-500">মোট ওভারটাইম ঘণ্টা</label>
-          <input type="text" inputmode="decimal" id="quickOT" value="${toBnDigits(sal.otHours || 0)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold" />
+          <input type="text" inputmode="decimal" id="quickOT" value="${toBnDigits(sum.otHoursEffective)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold" />
           <button onclick="saveQuickOT()" class="w-full py-2.5 rounded-2xl bg-indigo-600 text-white text-sm font-bold">আপডেট করুন</button>
         </div>
       `);
@@ -1419,17 +1530,15 @@
 
     function saveQuickOT() {
       const sal = ensureMonthSalary(currentMonthKey);
-      sal.otHours = parseNum(document.getElementById('quickOT').value);
-      saveData('ওভারটাইম আপডেট হয়েছে');
+      const val = Math.max(0, parseNum(document.getElementById('quickOT').value));
+      sal.otHours = val;
+      sal.otManualOverride = true;
+      saveData('Save success');
       closeModal();
       renderCurrentTab();
     }
 
     function openSavingsModal(type) {
-      if (!appData.savingsGoals.length) {
-        showToast('আগে একটি সঞ্চয় লক্ষ্যমাত্রা তৈরি করুন');
-        return openGoalModal();
-      }
       openModal(`
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-sm font-bold">সঞ্চয় জমা / উত্তোলন</h3>
@@ -1459,7 +1568,7 @@
         goal.saved = Math.max(0, parseNum(goal.saved) + (type === 'deposit' ? amount : -amount));
       }
       appData.savingsTx.push({ id: 'st_' + Date.now(), monthKey: currentMonthKey, goalId, type, amount });
-      saveData('সঞ্চয় আপডেট হয়েছে');
+      saveData('Save success');
       closeModal();
       renderCurrentTab();
     }
@@ -1483,7 +1592,7 @@
       const target = parseNum(document.getElementById('goalTarget').value);
       if (!name || target <= 0) return showToast('নাম ও লক্ষ্যমাত্রা দিন');
       appData.savingsGoals.push({ id: 'g_' + Date.now(), name, target, saved: 0 });
-      saveData('লক্ষ্যমাত্রা যোগ হয়েছে');
+      saveData('Save success');
       closeModal();
       renderCurrentTab();
     }
@@ -1504,7 +1613,7 @@
           ${keys.map(mk => {
             const ms = getMonthSummary(mk);
             return `
-              <div onclick="closeModal();openMonthDetail('${mk}')" class="p-3 rounded-2xl border border-slate-200 flex items-center justify-between" style="cursor:pointer;">
+              <div onclick="closeModal();openMonthDetail('${mk}')" class="cursor-pointer p-3 rounded-2xl border border-slate-200 flex items-center justify-between">
                 <div>
                   <div class="text-sm font-bold">${formatMonthLabel(mk)}</div>
                   <div class="text-[11px] text-slate-500">আয়: ${formatMoney(ms.totalIncome)} · খরচ: ${formatMoney(ms.totalExpense)}</div>
@@ -1565,16 +1674,16 @@
           <div class="space-y-1 pt-1">
             <div class="font-bold text-teal-700">আয়সমূহ:</div>
             ${sal.earnings.map(e => `<div class="flex justify-between"><span>${escapeHtml(e.label)}</span><strong>${formatMoney(e.amount)}</strong></div>`).join('')}
-            ${ms.otPay > 0 ? `<div class="flex justify-between"><span>ওভারটাইম (${toBnDigits(sal.otHours)} ঘণ্টা)</span><strong>${formatMoney(ms.otPay)}</strong></div>` : ''}
+            ${ms.otPay > 0 ? `<div class="flex justify-between"><span>ওভারটাইম (${toBnDigits(ms.otHoursEffective)} ঘণ্টা)</span><strong>${formatMoney(ms.otPay)}</strong></div>` : ''}
             ${ms.hajiraBonus > 0 ? `<div class="flex justify-between"><span>হাজিরা বোনাস</span><strong>${formatMoney(ms.hajiraBonus)}</strong></div>` : ''}
             ${ms.tiffinTotal > 0 ? `<div class="flex justify-between"><span>টিফিন বিল</span><strong>${formatMoney(ms.tiffinTotal)}</strong></div>` : ''}
             ${ms.bonus > 0 ? `<div class="flex justify-between"><span>${bonusLabel}</span><strong>${formatMoney(ms.bonus)}</strong></div>` : ''}
           </div>
-          <div class="space-y-1 border-t border-t-slate-200 pt-1.5">
+          <div class="space-y-1 border-t border-slate-200 pt-1.5">
             <div class="font-bold text-rose-700">কর্তনসমূহ:</div>
             ${sal.deductions.length === 0 ? `<div class="text-slate-400">কোনো কর্তন নেই</div>` : sal.deductions.map(d => `<div class="flex justify-between text-rose-700"><span>${escapeHtml(d.label)}</span><strong>-${formatMoney(d.amount)}</strong></div>`).join('')}
           </div>
-          <div class="flex justify-between items-center border-t-2 border-t-slate-800 pt-2 text-sm font-bold text-slate-900">
+          <div class="flex justify-between items-center border-t-2 border-slate-800 pt-2 text-sm font-bold text-slate-900">
             <span>নিট প্রাপ্য বেতন</span>
             <span>${formatMoney(ms.totalIncome)}</span>
           </div>
@@ -1584,20 +1693,20 @@
     }
 
     function exportExpensesCSV() {
+      const sum = getMonthSummary(currentMonthKey);
       const catMap = Object.fromEntries(appData.settings.categories.map(c => [c.id, c.name]));
-      const rows = [['Date', 'Category', 'Note', 'Amount']];
-      appData.expenses
-        .filter(e => e.monthKey === currentMonthKey)
-        .forEach(e => rows.push([e.date, catMap[e.categoryId] || 'Other', e.note || '', e.amount]));
-      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const lines = ['Date,Category,Note,Amount'];
+      sum.monthExpenses.forEach(e => {
+        lines.push(`${e.date},"${(catMap[e.categoryId] || 'অন্যান্য').replace(/"/g, '""')}","${(e.note || '').replace(/"/g, '""')}",${e.amount}`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `expenses-${currentMonthKey}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('খরচ তালিকা CSV ডাউনলোড হয়েছে');
+      showToast('Save success');
     }
 
     function exportJSON() {
@@ -1605,10 +1714,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `betonbook-backup-${currentMonthKey}.json`;
+      a.download = `hisabroksha-backup-${currentMonthKey}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('ব্যাকআপ ডাউনলোড হয়েছে');
+      showToast('Save success');
     }
 
     function importJSON(ev) {
@@ -1619,7 +1728,7 @@
         try {
           const parsed = JSON.parse(reader.result);
           appData = { ...defaultData(), ...parsed };
-          saveData('ডেটা রিস্টোর হয়েছে');
+          saveData('Save success');
           updateHeader();
           renderCurrentTab();
         } catch (e) {
@@ -1633,7 +1742,7 @@
       localStorage.removeItem(STORAGE_KEY);
       appData = defaultData();
       currentMonthKey = getCurrentMonthKey();
-      saveData('সব ডেটা রিসেট হয়েছে');
+      saveData('Save success');
       updateHeader();
       renderCurrentTab();
     }
